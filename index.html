@@ -13,25 +13,76 @@
 <!-- Icono al añadir la guía a la pantalla de inicio (botón charro, 180 px) -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Salamanca">
+<!-- Tema antes de pintar nada (sin parpadeo): 'light' | 'dark' | 'system' (por defecto) -->
+<script>
+  (function () {
+    var pref = 'system';
+    try { var v = localStorage.getItem('ui-theme'); if (v === 'light' || v === 'dark') pref = v; } catch (e) {}
+    var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Identidad visual: piedra dorada de Salamanca. Tema claro */
   :root {
+    color-scheme: light;
     --bg: #fbf6ea;
     --hero: #f5ecd9;
     --ink: #3a2817;
+    --ink-hover: #4d3720;
     --muted: #6f5940;
     --line: #e8d9ba;
     --acc: #8a5d17;
     --acc-soft: #c99a4b;
     --soft: #f3e7cf;
+    --soft-hover: #ecdcbb;
     --warn: #9a3d22;
     --warn-bg: #f6e2d6;
+    --warn-ink: #6e2f1b;
+    --warn-line: #dcb3a5;
+    --teal: #1f5f73;
+    --teal-muted: #6d8f99;
     --outer: #e9e1cf;
+    --shadow: rgba(58,40,23,.08);
+    --pop: #fffdf7;
+    /* Categorías */
+    --monu: #8a5d17; --monu-bg: #f3e3c0;
+    --comer: #a4452a; --comer-bg: #f6dcd0;
+    --salir: #1f5f73; --salir-bg: #d6e8ec;
+    --pueb: #4f6b2c; --pueb-bg: #e1e9cf;
     --r-s: 4px;
     --r: 12px;
     --r-pill: 999px;
+  }
+  /* Tema oscuro: la misma piedra de noche */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1d1711;
+    --hero: #251d15;
+    --ink: #f1e6d2;
+    --ink-hover: #ffffff;
+    --muted: #b9a68a;
+    --line: #3a2f22;
+    --acc: #e0b468;
+    --acc-soft: #c99a4b;
+    --soft: #2a2118;
+    --soft-hover: #352a1e;
+    --warn: #f0a585;
+    --warn-bg: #3a2119;
+    --warn-ink: #f4c8b4;
+    --warn-line: #6b3a2a;
+    --teal: #7cc3d6;
+    --teal-muted: #5d8a96;
+    --outer: #120e0a;
+    --shadow: rgba(0,0,0,.4);
+    --pop: #2a2118;
+    --monu: #e0b468; --monu-bg: #3a2c17;
+    --comer: #f0a585; --comer-bg: #3d2219;
+    --salir: #7cc3d6; --salir-bg: #17313a;
+    --pueb: #a9c97a; --pueb-bg: #262f19;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
@@ -47,10 +98,11 @@
   :focus-visible { outline: 2px solid var(--acc-soft); outline-offset: 2px; border-radius: var(--r-s); }
 
   .app {
+    position: relative;
     max-width: 520px; margin: 0 auto; min-height: 100vh;
     background: var(--bg);
     padding-bottom: calc(80px + env(safe-area-inset-bottom));
-    box-shadow: 0 0 40px rgba(58,40,23,.08);
+    box-shadow: 0 0 40px var(--shadow);
   }
 
   /* ---------- Portada (solo en Inicio) ---------- */
@@ -108,7 +160,7 @@
   .meta:empty { display: none; }
 
   .tag { font-size: .75rem; font-weight: 600; color: var(--acc); border: 1px solid var(--acc-soft); border-radius: var(--r-s); padding: 2px 7px; white-space: nowrap; }
-  .tag.pend { color: var(--warn); border-color: #dcb3a5; background: var(--warn-bg); }
+  .tag.pend { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
   .tag.hours { color: var(--muted); border-color: var(--line); }
 
   /* Botón pequeño con zona táctil ampliada a 44 px */
@@ -130,12 +182,12 @@
   }
   .ibtn::after { content: ""; position: absolute; inset: -4px; }
   .ibtn svg { width: 18px; height: 18px; }
-  .ibtn:hover { background: #ecdcbb; }
+  .ibtn:hover { background: var(--soft-hover); }
   .ibtn:active { transform: scale(.95); }
-  .mini:hover { background: #ecdcbb; }
+  .mini:hover { background: var(--soft-hover); }
   .mini:active { transform: scale(.97); }
 
-  .alert { margin: 14px 20px 0; padding: 12px 14px; border-radius: var(--r); background: var(--warn-bg); color: #6e2f1b; font-size: .85rem; }
+  .alert { margin: 14px 20px 0; padding: 12px 14px; border-radius: var(--r); background: var(--warn-bg); color: var(--warn-ink); font-size: .85rem; }
   .alert b { display: block; margin-bottom: 2px; }
   .alert a { font-weight: 600; }
 
@@ -159,10 +211,10 @@
   .empty { padding: 24px 0; font-size: .88rem; color: var(--muted); }
 
   /* Un color por categoría */
-  .c-monumentos { --cat: #8a5d17; --cat-bg: #f3e3c0; }
-  .c-comer      { --cat: #a4452a; --cat-bg: #f6dcd0; }
-  .c-salir      { --cat: #1f5f73; --cat-bg: #d6e8ec; }
-  .c-pueblos    { --cat: #4f6b2c; --cat-bg: #e1e9cf; }
+  .c-monumentos { --cat: var(--monu); --cat-bg: var(--monu-bg); }
+  .c-comer      { --cat: var(--comer); --cat-bg: var(--comer-bg); }
+  .c-salir      { --cat: var(--salir); --cat-bg: var(--salir-bg); }
+  .c-pueblos    { --cat: var(--pueb); --cat-bg: var(--pueb-bg); }
   .cat { font-size: .75rem; font-weight: 600; color: var(--cat); background: var(--cat-bg); border-radius: var(--r-s); padding: 2px 7px; white-space: nowrap; }
   .place .thumb.c-monumentos, .place .thumb.c-comer, .place .thumb.c-salir, .place .thumb.c-pueblos { color: var(--cat); background: var(--cat-bg); }
   .links { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -188,7 +240,7 @@
 
   /* ---------- Botones ---------- */
   .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--r); background: var(--ink); color: var(--bg); font: 600 .94rem Inter, sans-serif; text-decoration: none; border: 1px solid var(--ink); cursor: pointer; margin-top: 10px; transition: background-color .15s, transform .1s; }
-  .btn:hover { background: #4d3720; }
+  .btn:hover { background: var(--ink-hover); }
   .btn:active { transform: scale(.98); }
   .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
   .btn.ghost:hover { background: var(--soft); }
@@ -199,8 +251,12 @@
 
 
   /* ---------- Checklist ---------- */
-  .group-title { font-size: .88rem; font-weight: 700; color: var(--acc); margin: 20px 0 2px; scroll-margin-top: 60px; }
-  .list-tabs { margin-top: 10px; }
+  .group-title { font-size: .88rem; font-weight: 700; color: var(--acc); margin: 20px 0 2px; scroll-margin-top: 92px; }
+  .list-sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); margin-top: 10px; border-bottom: 1px solid var(--line); }
+  .list-sticky .tabs { position: static; }
+  .progress-row { display: flex; align-items: center; gap: 12px; padding: 10px 20px; }
+  .progress-row .progress { flex: 1; margin-top: 0; }
+  .progress-row span { font-size: .78rem; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .check { display: flex; gap: 12px; align-items: center; min-height: 48px; font-size: .92rem; cursor: pointer; border-bottom: 1px solid var(--line); user-select: none; }
   .check:last-child { border-bottom: 0; }
   .box { width: 22px; height: 22px; border: 1.5px solid var(--acc); border-radius: 50%; flex: 0 0 auto; transition: background-color .15s; }
@@ -216,12 +272,12 @@
   .add .btn { width: auto; margin-top: 0; }
 
   /* Elementos añadidos por el usuario: azul petróleo */
-  .check.mine span { color: #1f5f73; font-weight: 500; }
-  .check.mine .box { border-color: #1f5f73; }
-  .check.mine.done .box { background: #1f5f73; }
-  .check.mine.done span { color: #6d8f99; }
+  .check.mine span { color: var(--teal); font-weight: 500; }
+  .check.mine .box { border-color: var(--teal); }
+  .check.mine.done .box { background: var(--teal); }
+  .check.mine.done span { color: var(--teal-muted); }
   .legend { display: flex; align-items: center; gap: 8px; }
-  .swatch { width: 12px; height: 12px; border-radius: 50%; background: #1f5f73; flex: 0 0 auto; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--teal); flex: 0 0 auto; }
   .progress { height: 6px; border-radius: var(--r-pill); background: var(--soft); margin-top: 12px; overflow: hidden; }
   .progress i { display: block; height: 100%; background: var(--acc-soft); width: 0; transition: width .3s; }
 
@@ -271,7 +327,7 @@
   .wxt th { font-size: .76rem; font-weight: 600; color: var(--muted); text-align: right; padding: 0 0 6px; }
   .wxt th:first-child, .wxt td:first-child { text-align: left; }
   .wxt td { text-align: right; padding: 8px 0; border-top: 1px solid var(--line); }
-  .wxt td.sal { color: #1f5f73; font-weight: 600; }
+  .wxt td.sal { color: var(--teal); font-weight: 600; }
   .wxt td.diff { color: var(--warn); font-weight: 600; }
   .tips { list-style: none; margin-top: 6px; }
   .tips li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
@@ -280,14 +336,52 @@
   .tips li:last-child { border-bottom: 0; }
   .tips b { display: block; color: var(--ink); font-size: .93rem; margin-bottom: 2px; }
 
+  /* ---------- Selector de tema (arriba a la derecha, sobre la foto) ---------- */
+  .theme { position: absolute; top: 10px; right: 12px; z-index: 20; }
+  .theme-btn {
+    position: relative; width: 40px; height: 40px; border-radius: var(--r-pill); border: 0; cursor: pointer;
+    display: grid; place-items: center; color: #fffaf0;
+    background: rgba(30,20,10,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: background-color .15s, transform .1s;
+  }
+  .theme-btn::after { content: ""; position: absolute; inset: -2px; }
+  .theme-btn:hover { background: rgba(30,20,10,.6); }
+  .theme-btn:active { transform: scale(.95); }
+  .theme-btn svg { width: 20px; height: 20px; }
+  .theme-menu {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: 168px; padding: 6px;
+    background: var(--pop); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r);
+    box-shadow: 0 10px 30px var(--shadow), 0 2px 6px var(--shadow);
+  }
+  .theme-menu[hidden] { display: none; }
+  .theme-opt {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px;
+    border: 0; border-radius: var(--r-pill); background: none; color: var(--ink);
+    font: 500 .9rem Inter, sans-serif; text-align: left; cursor: pointer;
+  }
+  .theme-opt svg { width: 18px; height: 18px; color: var(--muted); }
+  .theme-opt:hover, .theme-opt:focus-visible { background: var(--soft); }
+  .theme-opt[aria-checked="true"] { background: var(--soft-hover); font-weight: 600; }
+  .theme-opt[aria-checked="true"] svg { color: var(--acc); }
+
+  @media print {
+    .theme, .nav { display: none !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
-    .mini:active, .btn:active, .ibtn:active { transform: none; }
+    .mini:active, .btn:active, .ibtn:active, .theme-btn:active { transform: none; }
   }
 </style>
 </head>
 <body>
 <div class="app">
+
+  <!-- Selector de tema: Claro / Oscuro / Sistema -->
+  <div class="theme" id="theme">
+    <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" title="Tema"></button>
+    <div class="theme-menu" id="themeMenu" role="menu" aria-label="Tema" hidden></div>
+  </div>
 
   <!-- Portada completa: solo en Inicio -->
   <header class="hero">
@@ -367,10 +461,16 @@
 
   <!-- ========== LISTA ========== -->
   <main class="view" id="v-lista">
-    <div class="view-head"><h2>Lista de equipaje y pendientes</h2><p id="listCount">Se guarda en este móvil.</p></div>
-    <nav class="tabs list-tabs" id="listTabs" aria-label="Categorías de la lista"></nav>
+    <div class="view-head"><h2>Lista de equipaje y pendientes</h2><p>Lo que marcamos se guarda en cada móvil.</p></div>
+    <!-- Pestañas de categorías y progreso: se quedan fijos arriba -->
+    <div class="list-sticky" id="listSticky">
+      <nav class="tabs list-tabs" id="listTabs" aria-label="Categorías de la lista"></nav>
+      <div class="progress-row">
+        <div class="progress" role="progressbar" aria-label="Progreso de la lista" aria-valuemin="0" aria-valuemax="100" id="progress"><i id="progressBar"></i></div>
+        <span id="listCount"></span>
+      </div>
+    </div>
     <div class="section">
-      <div class="progress"><i id="progressBar"></i></div>
       <p class="small legend"><span class="swatch"></span>En azul, lo que añadimos cada uno en nuestro móvil.</p>
       <div id="checklist"></div>
       <form class="add" id="addForm">
@@ -457,6 +557,38 @@ const FAVICON = (() => {
   </svg>`;
 })();
 document.getElementById('favicon').href = 'data:image/svg+xml,' + encodeURIComponent(FAVICON);
+
+/* ------------------------------------------------------------------
+   TEMA: Claro / Oscuro / Sistema (solo se guarda la preferencia, clave ui-theme)
+------------------------------------------------------------------- */
+const THEME_ICON = {
+  light:  svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+  dark:   svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+  system: svg('<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>')
+};
+const THEMES = [['light', 'Claro'], ['dark', 'Oscuro'], ['system', 'Sistema']];
+const themeMQ = window.matchMedia('(prefers-color-scheme: dark)');
+let themePref = 'system';
+try { const v = localStorage.getItem('ui-theme'); if (v === 'light' || v === 'dark' || v === 'system') themePref = v; } catch (e) {}
+
+function applyTheme() {
+  const dark = themePref === 'dark' || (themePref === 'system' && themeMQ.matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1d1711' : '#fbf6ea');
+  const label = THEMES.find(t => t[0] === themePref)[1];
+  const btn = $('#themeBtn');
+  btn.innerHTML = THEME_ICON[themePref];
+  btn.setAttribute('aria-label', 'Tema: ' + label);
+  document.querySelectorAll('#themeMenu .theme-opt').forEach(o => o.setAttribute('aria-checked', String(o.dataset.t === themePref)));
+}
+function setTheme(t) {
+  themePref = t;
+  try { localStorage.setItem('ui-theme', t); } catch (e) {}
+  applyTheme();
+}
+// «Sistema» sigue en directo los cambios del móvil
+themeMQ.addEventListener ? themeMQ.addEventListener('change', () => { if (themePref === 'system') applyTheme(); })
+                         : themeMQ.addListener(() => { if (themePref === 'system') applyTheme(); });
 
 /* ------------------------------------------------------------------
    DATOS DEL VIAJE (edita aquí)
@@ -699,7 +831,12 @@ $('#nav').addEventListener('click', e => {
 /* ------------------------------------------------------------------
    TIEMPO (Open-Meteo, sin clave)
 ------------------------------------------------------------------- */
+// Última previsión descargada, guardada en este móvil para verla sin conexión
 const WX = {};
+let wxLive = false;
+const wxSaved = store.get('sal-wx', null);
+let wxTime = wxSaved ? wxSaved.t : null;
+if (wxSaved && wxSaved.data) Object.assign(WX, wxSaved.data);
 const WX_ICON = c =>
   c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' :
   c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌧️' : c <= 86 ? '🌨️' : '⛈️';
@@ -721,6 +858,9 @@ async function loadWeather(loc) {
         rain: j.daily.precipitation_probability_max[i]
       };
     });
+    wxLive = true;
+    wxTime = new Date().toISOString();
+    store.set('sal-wx', { t: wxTime, data: WX });
     renderDay(currentDay);
     renderCompare();
   } catch (e) { /* sin previsión: no se muestra nada */ }
@@ -730,7 +870,7 @@ function wxChip(day) {
   const w = WX[day.wx.name] && WX[day.wx.name][day.id];
   if (!w) return '';
   const rain = w.rain != null && w.rain >= 20 ? ` · 💧${w.rain}%` : '';
-  return `<span class="wx" title="Previsión en ${esc(day.wx.name)}">${w.ico} ${w.max}° / ${w.min}°${rain}</span>`;
+  return `<span class="wx" title="Previsión en ${esc(day.wx.name)}${wxLive ? '' : ' (última guardada)'}">${w.ico} ${w.max}° / ${w.min}°${rain}</span>`;
 }
 
 /* ------------------------------------------------------------------
@@ -738,8 +878,9 @@ function wxChip(day) {
 ------------------------------------------------------------------- */
 const todayISO = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
 let currentDay = DAYS.findIndex(d => d.id === todayISO);
-if (currentDay < 0) currentDay = store.get('sal-day', 1);
-if (!(currentDay >= 0 && currentDay < DAYS.length)) currentDay = 1;
+// Durante el viaje se abre el día de hoy; antes y después, el último que miró cada uno (o el viernes)
+if (currentDay < 0) currentDay = store.get('sal-day', 0);
+if (!(currentDay >= 0 && currentDay < DAYS.length)) currentDay = 0;
 
 $('#dayTabs').innerHTML = DAYS.map((d, i) => `<button type="button" class="tab" data-i="${i}">${d.tab}</button>`).join('');
 $('#dayTabs').addEventListener('click', e => {
@@ -904,7 +1045,7 @@ const WX_SNAPSHOT = {
   Salamanca: { '2026-12-04': [10, 2],  '2026-12-05': [9, 3],   '2026-12-06': [5, 1],  '2026-12-07': [8, 0], '2026-12-08': [10, -1] }
 };
 function renderCompare() {
-  const live = WX.Valencia && WX.Salamanca;
+  const live = WX.Valencia && WX.Salamanca; // en directo o la última guardada
   const get = (city, id) => live
     ? (WX[city][id] ? [WX[city][id].max, WX[city][id].min] : null)
     : WX_SNAPSHOT[city][id];
@@ -914,7 +1055,10 @@ function renderCompare() {
     return `<tr><td>${d.tab}</td><td>${v[0]}° / ${v[1]}°</td><td class="sal">${s[0]}° / ${s[1]}°</td><td class="diff">${s[0] - v[0]}°</td></tr>`;
   }).join('');
   $('#wxCompare').innerHTML = `<tr><th>Día</th><th>Valencia</th><th>Salamanca</th><th>Máx.</th></tr>${rows}`;
-  $('#wxNote').textContent = (live ? 'Previsión en directo de Open-Meteo.' : 'Previsión de Open-Meteo consultada el 29 de noviembre.') +
+  const when = wxTime ? new Date(wxTime).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
+  $('#wxNote').textContent = (!live ? 'Previsión de Open-Meteo consultada el 29 de noviembre.'
+    : wxLive ? 'Previsión en directo de Open-Meteo.'
+    : `Sin conexión: última previsión guardada en este móvil (${when}).`) +
     ' Máxima / mínima en °C; la última columna es la diferencia de máximas.';
 }
 renderCompare();
@@ -952,7 +1096,7 @@ $('#listTabs').addEventListener('click', e => {
 });
 window.addEventListener('scroll', () => {
   if (!$('#v-lista').classList.contains('on') || Date.now() < spyLock) return;
-  const limit = $('#listTabs').getBoundingClientRect().bottom + 20;
+  const limit = $('#listSticky').getBoundingClientRect().bottom + 20;
   let cur = 0;
   GROUPS.forEach((g, i) => { const el = document.getElementById('g-' + i); if (el && el.getBoundingClientRect().top <= limit) cur = i; });
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
@@ -985,8 +1129,10 @@ function renderChecklist() {
 
   const total = CHECKLIST.reduce((n, g) => n + g.items.length, 0) + custom.length;
   const done = Object.values(checks).filter(Boolean).length + custom.filter(c => c.done).length;
-  $('#progressBar').style.width = total ? (done / total * 100) + '%' : '0';
-  $('#listCount').textContent = `${done} de ${total} hechas · se guarda en este móvil`;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  $('#progressBar').style.width = pct + '%';
+  $('#progress').setAttribute('aria-valuenow', pct);
+  $('#listCount').textContent = `${done} de ${total} hechas`;
 }
 
 function toggleFixed(row) {
@@ -1039,9 +1185,43 @@ $('#resetBtn').addEventListener('click', () => {
   renderChecklist();
 });
 
+/* Menú del selector de tema: teclado (Intro/Espacio abre, flechas mueven, Esc cierra) y clic fuera */
+$('#themeMenu').innerHTML = THEMES.map(([k, l]) =>
+  `<button type="button" class="theme-opt" role="menuitemradio" data-t="${k}" aria-checked="false" tabindex="-1">${THEME_ICON[k]}${l}</button>`).join('');
+const themeOpts = () => [...document.querySelectorAll('#themeMenu .theme-opt')];
+function openThemeMenu() {
+  $('#themeMenu').hidden = false;
+  $('#themeBtn').setAttribute('aria-expanded', 'true');
+  (themeOpts().find(o => o.dataset.t === themePref) || themeOpts()[0]).focus();
+}
+function closeThemeMenu(focusBtn) {
+  if ($('#themeMenu').hidden) return;
+  $('#themeMenu').hidden = true;
+  $('#themeBtn').setAttribute('aria-expanded', 'false');
+  if (focusBtn) $('#themeBtn').focus();
+}
+$('#themeBtn').addEventListener('click', () => $('#themeMenu').hidden ? openThemeMenu() : closeThemeMenu(false));
+$('#themeMenu').addEventListener('click', e => {
+  const o = e.target.closest('.theme-opt');
+  if (!o) return;
+  setTheme(o.dataset.t);
+  closeThemeMenu(true);
+});
+$('#themeMenu').addEventListener('keydown', e => {
+  const opts = themeOpts(), i = opts.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+  else if (e.key === 'Home') { e.preventDefault(); opts[0].focus(); }
+  else if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1].focus(); }
+  else if (e.key === 'Tab') { closeThemeMenu(false); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeThemeMenu(true); });
+document.addEventListener('click', e => { if (!e.target.closest('#theme')) closeThemeMenu(false); });
+
 /* ------------------------------------------------------------------
    ARRANQUE
 ------------------------------------------------------------------- */
+applyTheme();
 renderDay(currentDay);
 renderPlaces();
 renderChecklist();
