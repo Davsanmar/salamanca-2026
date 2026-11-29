@@ -461,7 +461,10 @@ document.getElementById('favicon').href = 'data:image/svg+xml,' + encodeURICompo
 /* ------------------------------------------------------------------
    DATOS DEL VIAJE (edita aquí)
 ------------------------------------------------------------------- */
-const SPLITWISE_URL = 'https://www.splitwise.com/'; // sustituir por el enlace de invitación del grupo
+// Las rutas /applinks/ y /join/ de Splitwise abren la app si está instalada (enlaces universales en iOS,
+// App Links en Android); si no, siguen a la web. Sustituir por el enlace de invitación del grupo
+// (splitwise.com/join/…), que abre la app directamente en el grupo.
+const SPLITWISE_URL = 'https://www.splitwise.com/applinks/groups';
 
 const MAP = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const ROUTE = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(b) + '&travelmode=driving';
