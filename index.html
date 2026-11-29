@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ea">
+<meta name="description" content="Guía del viaje a Salamanca y la Sierra de Francia, del 4 al 8 de diciembre de 2026: plan por días, lugares, cuentas en Splitwise y lista de equipaje.">
+<meta property="og:title" content="Salamanca · 4–8 dic 2026">
+<meta property="og:description" content="Plan por días, lugares con mapa y lista de equipaje para 8 viajeros.">
+<meta property="og:type" content="website">
+<title>Salamanca · Puente de diciembre</title>
+<link rel="icon" type="image/svg+xml" id="favicon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf6ea;
+    --hero: #f5ecd9;
+    --ink: #3a2817;
+    --muted: #6f5940;
+    --line: #e8d9ba;
+    --acc: #8a5d17;
+    --acc-soft: #c99a4b;
+    --soft: #f3e7cf;
+    --warn: #9a3d22;
+    --warn-bg: #f6e2d6;
+    --outer: #e9e1cf;
+    --r-s: 4px;
+    --r: 12px;
+    --r-pill: 999px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--outer);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  svg { display: block; }
+  :focus-visible { outline: 2px solid var(--acc-soft); outline-offset: 2px; border-radius: var(--r-s); }
+
+  .app {
+    max-width: 520px; margin: 0 auto; min-height: 100vh;
+    background: var(--bg);
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    box-shadow: 0 0 40px rgba(58,40,23,.08);
+  }
+
+  /* ---------- Portada (solo en Inicio) ---------- */
+  .hero-photo {
+    position: relative; height: 230px; overflow: hidden;
+    background: linear-gradient(160deg, #c99a4b 0%, #8a5d17 100%);
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,20,10,0) 35%, rgba(30,20,10,.72) 100%); }
+  .hero-text { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 1; color: #fffaf0; }
+  .hero-text .kicker { font-size: .88rem; font-weight: 600; opacity: .95; }
+  .hero-text h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 3.1rem; font-weight: 700; line-height: .95; letter-spacing: -.01em; margin-top: 4px; }
+
+  /* ---------- Cabecera compacta (resto de vistas): versión reducida de la portada ---------- */
+  .topbar {
+    display: none; position: relative; height: 96px; overflow: hidden;
+    background: linear-gradient(160deg, #c99a4b 0%, #8a5d17 100%);
+  }
+  .topbar img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .topbar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,20,10,.15) 0%, rgba(30,20,10,.72) 100%); }
+  .topbar-text { position: absolute; left: 20px; right: 20px; bottom: 12px; z-index: 1; color: #fffaf0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; row-gap: 2px; }
+  .topbar-text b { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; font-weight: 700; line-height: 1; }
+  .topbar-text span { font-size: .78rem; font-weight: 600; opacity: .95; white-space: nowrap; }
+  body.compact .topbar { display: block; }
+  body.compact .hero { display: none; }
+
+  /* ---------- Vistas ---------- */
+  .view { display: none; }
+  .view.on { display: block; }
+  .view-head { padding: 22px 20px 4px; }
+  .view-head h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+  .view-head p { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+
+  /* ---------- Pestañas de días ---------- */
+  .tabs { display: flex; padding: 0 8px; border-bottom: 1px solid var(--line); overflow-x: auto; position: sticky; top: 0; background: var(--bg); z-index: 5; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 1 0 auto; min-height: 48px; text-align: center; padding: 0 8px; font: 600 .86rem Inter, sans-serif; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tab.on { color: var(--ink); border-color: var(--acc-soft); }
+
+  .section { padding: 18px 20px 6px; }
+  .sec-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 1.08rem; font-weight: 700; }
+  .day-sub { color: var(--muted); font-size: .84rem; margin-top: 3px; }
+  .wx { font-size: .8rem; font-weight: 500; color: var(--muted); background: var(--soft); padding: 4px 10px; border-radius: var(--r-pill); white-space: nowrap; }
+
+  /* ---------- Eventos ---------- */
+  .ev { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .ev-actions { display: flex; gap: 6px; align-items: flex-start; }
+  .ev-actions:empty { display: none; }
+  .ev:last-child { border-bottom: 0; }
+  .ev time { font-size: .86rem; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .ev.res time { color: var(--acc); }
+  .ev h4 { font-size: .96rem; font-weight: 600; }
+  .ev p { font-size: .84rem; color: var(--muted); margin-top: 2px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .meta:empty { display: none; }
+
+  .tag { font-size: .75rem; font-weight: 600; color: var(--acc); border: 1px solid var(--acc-soft); border-radius: var(--r-s); padding: 2px 7px; white-space: nowrap; }
+  .tag.pend { color: var(--warn); border-color: #dcb3a5; background: var(--warn-bg); }
+  .tag.hours { color: var(--muted); border-color: var(--line); }
+
+  /* Botón pequeño con zona táctil ampliada a 44 px */
+  .mini {
+    position: relative; display: inline-flex; align-items: center; gap: 5px;
+    font: 600 .8rem Inter, sans-serif; color: var(--acc); text-decoration: none;
+    background: var(--soft); border-radius: var(--r-s); padding: 6px 10px;
+    transition: background-color .15s, transform .1s;
+  }
+  .mini::after { content: ""; position: absolute; inset: -6px -4px; }
+  .mini svg { width: 14px; height: 14px; }
+
+  /* Botón de icono (mapa / web) con zona táctil de 44 px */
+  .ibtn {
+    position: relative; display: inline-grid; place-items: center;
+    width: 36px; height: 36px; border-radius: var(--r-s);
+    background: var(--soft); color: var(--acc); text-decoration: none;
+    transition: background-color .15s, transform .1s;
+  }
+  .ibtn::after { content: ""; position: absolute; inset: -4px; }
+  .ibtn svg { width: 18px; height: 18px; }
+  .ibtn:hover { background: #ecdcbb; }
+  .ibtn:active { transform: scale(.95); }
+  .mini:hover { background: #ecdcbb; }
+  .mini:active { transform: scale(.97); }
+
+  .alert { margin: 14px 20px 0; padding: 12px 14px; border-radius: var(--r); background: var(--warn-bg); color: #6e2f1b; font-size: .85rem; }
+  .alert b { display: block; margin-bottom: 2px; }
+  .alert a { font-weight: 600; }
+
+  .card { background: var(--soft); border-radius: var(--r); padding: 14px; margin-top: 10px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; padding: 7px 0; }
+  .row + .row { border-top: 1px dashed var(--line); }
+  .row span { color: var(--muted); }
+  .row b { font-weight: 600; text-align: right; }
+  .row b.pend { color: var(--warn); }
+  .row a { color: var(--acc); }
+
+  /* ---------- Lugares ---------- */
+  /* Filtros: mismas pestañas subrayadas que el plan, con el color de cada categoría */
+  .tabs .tab[class*="c-"].on { color: var(--cat); border-color: var(--cat); }
+  /* Las dos filas (categoría y día) se quedan fijas juntas */
+  .filters { position: sticky; top: 0; z-index: 5; background: var(--bg); }
+  .filters .tabs { position: static; }
+  .tabs.sub { padding: 0 12px; gap: 4px; }
+  .tabs.sub .tab { flex: 0 0 auto; min-height: 44px; font-size: .8rem; font-weight: 500; padding: 0 10px; }
+  .tabs.sub .tab.on { font-weight: 600; color: var(--ink); border-color: var(--ink); }
+  .empty { padding: 24px 0; font-size: .88rem; color: var(--muted); }
+
+  /* Un color por categoría */
+  .c-monumentos { --cat: #8a5d17; --cat-bg: #f3e3c0; }
+  .c-comer      { --cat: #a4452a; --cat-bg: #f6dcd0; }
+  .c-salir      { --cat: #1f5f73; --cat-bg: #d6e8ec; }
+  .c-pueblos    { --cat: #4f6b2c; --cat-bg: #e1e9cf; }
+  .cat { font-size: .75rem; font-weight: 600; color: var(--cat); background: var(--cat-bg); border-radius: var(--r-s); padding: 2px 7px; white-space: nowrap; }
+  .place .thumb.c-monumentos, .place .thumb.c-comer, .place .thumb.c-salir, .place .thumb.c-pueblos { color: var(--cat); background: var(--cat-bg); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .place { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .place .ev-actions { flex-direction: column; }
+  @media (max-width: 359px) { .place { grid-template-columns: 52px 1fr auto; gap: 10px; } .place .thumb { width: 52px; height: 52px; } }
+  .lines { font-size: .8rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .lines b { color: var(--ink); font-weight: 600; }
+  .see { margin-top: 8px; font-size: .82rem; color: var(--ink); }
+  .see > b { display: block; font-size: .76rem; font-weight: 600; color: var(--acc); margin-bottom: 2px; }
+  .see ul { list-style: none; }
+  .see li { position: relative; padding: 2px 0 2px 14px; line-height: 1.4; }
+  .see li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--acc-soft); }
+  .day { font-size: .72rem; font-weight: 600; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-s); padding: 2px 7px; white-space: nowrap; }
+  .day.extra { color: var(--muted); border-style: dashed; }
+  .place:last-child { border-bottom: 0; }
+  .thumb { width: 72px; height: 72px; border-radius: var(--r); overflow: hidden; background: var(--soft); color: var(--acc); display: grid; place-items: center; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb svg { width: 30px; height: 30px; }
+  .place h4 { font-size: .96rem; font-weight: 600; }
+  .place p { font-size: .84rem; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- Botones ---------- */
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--r); background: var(--ink); color: var(--bg); font: 600 .94rem Inter, sans-serif; text-decoration: none; border: 1px solid var(--ink); cursor: pointer; margin-top: 10px; transition: background-color .15s, transform .1s; }
+  .btn:hover { background: #4d3720; }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { background: var(--soft); }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { padding: 0 8px; white-space: nowrap; }
+  .small { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+
+
+  /* ---------- Checklist ---------- */
+  .group-title { font-size: .88rem; font-weight: 700; color: var(--acc); margin: 20px 0 2px; scroll-margin-top: 60px; }
+  .list-tabs { margin-top: 10px; }
+  .check { display: flex; gap: 12px; align-items: center; min-height: 48px; font-size: .92rem; cursor: pointer; border-bottom: 1px solid var(--line); user-select: none; }
+  .check:last-child { border-bottom: 0; }
+  .box { width: 22px; height: 22px; border: 1.5px solid var(--acc); border-radius: 50%; flex: 0 0 auto; transition: background-color .15s; }
+  .check.done .box { background: var(--acc); box-shadow: inset 0 0 0 3px var(--bg); }
+  .check.done span { text-decoration: line-through; color: var(--muted); }
+  .del { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: var(--r); }
+  .del:hover { background: var(--soft); }
+  .del svg { width: 18px; height: 18px; }
+  .add-label { display: block; font-size: .88rem; font-weight: 700; color: var(--acc); margin-top: 20px; }
+  .add { display: grid; gap: 8px; margin-top: 4px; }
+  .add input, .add select { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: .94rem Inter, sans-serif; }
+  .add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .add .btn { width: auto; margin-top: 0; }
+
+  /* Elementos añadidos por el usuario: azul petróleo */
+  .check.mine span { color: #1f5f73; font-weight: 500; }
+  .check.mine .box { border-color: #1f5f73; }
+  .check.mine.done .box { background: #1f5f73; }
+  .check.mine.done span { color: #6d8f99; }
+  .legend { display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; background: #1f5f73; flex: 0 0 auto; }
+  .progress { height: 6px; border-radius: var(--r-pill); background: var(--soft); margin-top: 12px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--acc-soft); width: 0; transition: width .3s; }
+
+  .info { font-size: .8rem; color: var(--ink); margin-top: 4px; }
+  .info b { font-weight: 600; }
+
+  /* ---------- Pie desplegable con fuentes ---------- */
+  .foot { margin: 28px 20px 8px; border-top: 1px solid var(--line); }
+  .foot summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: .86rem; font-weight: 600; color: var(--muted); list-style: none; }
+  .foot summary::-webkit-details-marker { display: none; }
+  .foot summary::after { content: "+"; font-size: 1.2rem; font-weight: 500; }
+  .foot[open] summary::after { content: "−"; }
+  .foot h5 { font-size: .78rem; font-weight: 700; color: var(--acc); margin: 10px 0 4px; }
+  .foot ul { list-style: none; font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .foot li { padding: 2px 0; }
+  .foot a { color: var(--acc); }
+
+  /* ---------- Barra inferior ---------- */
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: flex; justify-content: center;
+    background: var(--bg); border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav-inner { display: flex; width: 100%; max-width: 520px; }
+  .nav button, .nav a { flex: 1; min-width: 0; min-height: 60px; padding: 8px 0; background: none; border: 0; font: 600 .7rem Inter, sans-serif; color: var(--muted); text-decoration: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: color .15s; }
+  .nav button svg, .nav a svg { width: 22px; height: 22px; }
+  .nav button.on { color: var(--acc); }
+
+  /* ---------- Inicio ---------- */
+  /* Bloques separados por una franja y títulos en la serif de la portada */
+  #v-inicio .section { padding: 26px 20px 14px; }
+  #v-inicio .section + .section { border-top: 8px solid var(--soft); }
+  #v-inicio .sec-title { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; line-height: 1.05; letter-spacing: -.005em; color: var(--ink); }
+  #v-inicio .sec-title::after { content: ""; display: block; width: 32px; height: 2px; margin-top: 10px; background: var(--acc-soft); }
+  .rowbtn { display: grid; grid-template-columns: 56px 1fr 18px; gap: 10px; align-items: center; width: 100%; min-height: 56px; padding: 12px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .rowbtn:last-child { border-bottom: 0; }
+  .rowbtn:hover strong { color: var(--acc); }
+  .rowbtn > b { font-size: .86rem; color: var(--acc); }
+  .rowbtn strong { display: block; font-size: .95rem; font-weight: 600; transition: color .15s; }
+  .rowbtn span { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+  .rowbtn .chev { color: var(--muted); }
+  .rowbtn .chev svg { width: 16px; height: 16px; }
+  .rowbtn .ico { width: 40px; height: 40px; border-radius: var(--r); background: var(--soft); color: var(--acc); display: grid; place-items: center; }
+  .rowbtn .ico svg { width: 22px; height: 22px; }
+  .wxt { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  .wxt th { font-size: .76rem; font-weight: 600; color: var(--muted); text-align: right; padding: 0 0 6px; }
+  .wxt th:first-child, .wxt td:first-child { text-align: left; }
+  .wxt td { text-align: right; padding: 8px 0; border-top: 1px solid var(--line); }
+  .wxt td.sal { color: #1f5f73; font-weight: 600; }
+  .wxt td.diff { color: var(--warn); font-weight: 600; }
+  .tips { list-style: none; margin-top: 6px; }
+  .tips li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+  .tips .ico { width: 40px; height: 40px; border-radius: var(--r); background: var(--soft); color: var(--acc); display: grid; place-items: center; }
+  .tips .ico svg { width: 22px; height: 22px; }
+  .tips li:last-child { border-bottom: 0; }
+  .tips b { display: block; color: var(--ink); font-size: .93rem; margin-bottom: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+    .mini:active, .btn:active, .ibtn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Portada completa: solo en Inicio -->
+  <header class="hero">
+    <div class="hero-photo">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Salamanca_-_Plaza_Mayor_%2813347610863%29.jpg/960px-Salamanca_-_Plaza_Mayor_%2813347610863%29.jpg" alt="Plaza Mayor de Salamanca" onerror="this.remove()">
+      <div class="hero-text">
+        <div class="kicker">Puente de Diciembre. 4-8 dic 2026</div>
+        <h1>Salamanca</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cabecera compacta: resto de vistas -->
+  <div class="topbar">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Salamanca_-_Plaza_Mayor_%2813347610863%29.jpg/960px-Salamanca_-_Plaza_Mayor_%2813347610863%29.jpg" alt="" onerror="this.remove()">
+    <div class="topbar-text"><b>Salamanca</b><span>Puente de Diciembre. 4-8 dic 2026</span></div>
+  </div>
+
+  <!-- ========== INICIO ========== -->
+  <main class="view on" id="v-inicio">
+    <div class="section">
+      <div class="sec-title">El viaje en cinco días</div>
+      <div id="daySummary"></div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">El tiempo: Valencia frente a Salamanca</div>
+      <table class="wxt" id="wxCompare"></table>
+      <p class="small" id="wxNote"></p>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Qué ropa llevar</div>
+      <ul class="tips">
+        <li data-ico="thermo"><b>Ropa de invierno de verdad, no la de Valencia</b>En Salamanca tendremos entre 4 y 11 grados menos que en Valencia por el día y unos 8 o 9 menos por la noche. El domingo apenas pasaremos de 5 °C.</li>
+        <li data-ico="coat"><b>Abrigo, gorro, guantes y bufanda</b>Las mínimas van de 3 °C a bajo cero: el lunes amanecemos a 0 °C y el martes a −1 °C, y en la Sierra de Francia tendremos aún más frío.</li>
+        <li data-ico="layers"><b>Capas para entrar y salir</b>Fuera hace frío, pero en museos, bares y restaurantes estaremos con calefacción: mejor jersey y camiseta que un solo forro grueso.</li>
+        <li data-ico="drink"><b>Abrigo también para la fiesta del sábado</b>Cuando salgamos hacia la calle Varillas habrá unos 3 °C, y menos a la vuelta. Mejor llevamos un abrigo que podamos dejar en el ropero.</li>
+        <li data-ico="boot"><b>Calzado con buena suela</b>Vamos a pisar el empedrado del centro, húmedo por la niebla de casi todas las mañanas, y el lunes temprano podemos encontrar hielo en la sierra.</li>
+        <li data-ico="umbrella"><b>Paraguas, solo por si acaso</b>La probabilidad de lluvia no pasa del 12 % ningún día. Lo que vamos a tener es niebla, sobre todo por la mañana.</li>
+        <li data-ico="snow"><b>Para el coche: rasqueta para el hielo</b>Con mínimas de 0 °C o menos, el lunes y el martes podemos encontrarnos los parabrisas helados.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Qué hay en cada sección</div>
+      <div id="sectionGuide"></div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title">Pendiente antes de salir</div>
+      <div class="card">
+        <div class="row"><span>Datos del alojamiento</span><b class="pend">Pendientes</b></div>
+        <div class="row"><span>Cena del sábado a las 22:00</span><b class="pend">Por confirmar</b></div>
+        <div class="row"><span>Grupo de Splitwise</span><b class="pend">Por crear</b></div>
+        <div class="row"><span>Entradas de Scala Coeli (solo online)</span><b class="pend">Por comprar</b></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== PLAN ========== -->
+  <main class="view" id="v-plan">
+    <nav class="tabs" id="dayTabs" aria-label="Días del viaje"></nav>
+    <div id="dayAlert"></div>
+    <div class="section" id="dayBody"></div>
+  </main>
+
+  <!-- ========== LUGARES ========== -->
+  <main class="view" id="v-lugares">
+    <div class="view-head"><h2>Lugares</h2><p id="placeCount">Sitios entre la ciudad y la sierra, con su día en el plan.</p></div>
+    <div class="filters">
+      <div class="tabs" id="placeChips" role="toolbar" aria-label="Filtrar por categoría"></div>
+      <div class="tabs sub" id="placeDays" role="toolbar" aria-label="Filtrar por día"></div>
+    </div>
+    <div class="section" id="placeList"></div>
+  </main>
+
+  <!-- ========== LISTA ========== -->
+  <main class="view" id="v-lista">
+    <div class="view-head"><h2>Lista de equipaje y pendientes</h2><p id="listCount">Se guarda en este móvil.</p></div>
+    <nav class="tabs list-tabs" id="listTabs" aria-label="Categorías de la lista"></nav>
+    <div class="section">
+      <div class="progress"><i id="progressBar"></i></div>
+      <p class="small legend"><span class="swatch"></span>En azul, lo que añadimos cada uno en nuestro móvil.</p>
+      <div id="checklist"></div>
+      <form class="add" id="addForm">
+        <label class="add-label" for="addInput">Añadir a la lista</label>
+        <input id="addInput" type="text" placeholder="Por ejemplo: gafas de sol" autocomplete="off">
+        <div class="add-row">
+          <select id="addGroup" aria-label="Categoría"></select>
+          <button class="btn" type="submit">Añadir</button>
+        </div>
+      </form>
+      <button class="btn ghost" id="resetBtn" type="button">Desmarcar todo</button>
+    </div>
+  </main>
+
+  <details class="foot">
+    <summary>Fuentes y créditos</summary>
+    <h5>Horarios y precios</h5>
+    <ul>
+      <li>Casa Lis: <a target="_blank" rel="noopener" href="https://www.museocasalis.org/informacion-general/">web del museo</a></li>
+      <li>Universidad: <a target="_blank" rel="noopener" href="https://escuelasmayores.usal.es/precios/">Escuelas Mayores</a></li>
+      <li>Catedrales: <a target="_blank" rel="noopener" href="https://catedralsalamanca.org/visita-cultural/">web de la catedral</a> · Ieronimus: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/recorrido-torres-catedral-salamanca-ieronimus">Turismo de Castilla y León</a></li>
+      <li>Scala Coeli: <a target="_blank" rel="noopener" href="https://www.torresdelaclerecia.com/horarios/">Torres de la Clerecía</a> y <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/paseo-torres-clerecia-scala-coeli">Turismo de Castilla y León</a></li>
+      <li>Casa de las Conchas: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/palacios/casa-conchas">Turismo de Castilla y León</a></li>
+      <li>Convento de San Esteban: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/convento-san-esteban">Turismo de Castilla y León</a></li>
+      <li>Las Batuecas: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/naturaleza/parque-natural-batuecas-sierra-francia">Turismo de Castilla y León</a> · San Martín del Castañar: <a target="_blank" rel="noopener" href="https://xn--sanmartindelcastaar-c4b.es/castillo-de-la-biosfera/">web municipal</a></li>
+      <li>DA2 Domus Artium: folleto municipal de horarios y precios (octubre de 2025), vía <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/domus-artium-2002-da2">Turismo de Castilla y León</a></li>
+      <li>Huerto de Calixto y Melibea: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/edificios/huerto-calisto-melibea">Turismo de Castilla y León</a></li>
+      <li>Sala Potemkim: <a target="_blank" rel="noopener" href="https://www.salir.com/potemkin-salamanca-neg-132499.html">Salir.com</a></li>
+      <li>Distancias por la A-3: <a target="_blank" rel="noopener" href="https://espana.mejoresrutas.com/distancias/salamanca-cl-es/valencia-vc-es/">Mejores Rutas</a></li>
+      <li>Tiempo: <a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a></li>
+    </ul>
+    <h5>Fotos (Wikimedia Commons)</h5>
+    <ul id="photoCredits"></ul>
+  </details>
+</div>
+
+<nav class="nav" aria-label="Secciones">
+  <div class="nav-inner" id="nav"></div>
+</nav>
+
+<script>
+/* ------------------------------------------------------------------
+   ICONOS (trazo único, color heredado)
+------------------------------------------------------------------- */
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  plan:      svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  lugares:   svg('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+  route:     svg('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'),
+  cuentas:   svg('<rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M15.5 14.5h2"/>'),
+  lista:     svg('<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8 12 3 3 5-6"/>'),
+  arrow:     svg('<path d="M7 17 17 7M9 7h8v8"/>'),
+  inicio:    svg('<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'),
+  chev:      svg('<path d="m9 6 6 6-6 6"/>'),
+  web:       svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.4 3.5 8.5s-1.1 6-3.5 8.5M12 3.5C9.6 6 8.5 8.9 8.5 12s1.1 6 3.5 8.5"/>'),
+  close:     svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+  food:      svg('<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-1.7 1-2.5 3-2.5 6s1 4 2.5 4v8"/>'),
+  drink:     svg('<path d="M6 4h12l-6 8z"/><path d="M12 12v8M8.5 20h7"/>'),
+  monument:  svg('<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M3 10l9-6 9 6z"/>'),
+  // Consejos de ropa
+  thermo:    svg('<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 10v7"/>'),
+  coat:      svg('<path d="M9 3.5 12 6l3-2.5 4.5 2.5 1 6-2.5 1V20.5h-12V13L3.5 12l1-6z"/><path d="M12 6v14.5"/>'),
+  layers:    svg('<path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>'),
+  boot:      svg('<path d="M7 3.5h5v8l6.5 2.5a2 2 0 0 1 1.5 2v2.5H4.5V12L7 9z"/><path d="M4.5 20.5h15.5"/>'),
+  umbrella:  svg('<path d="M3.5 12a8.5 8.5 0 0 1 17 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0M12 3.5v-1"/>'),
+  snow:      svg('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>')
+};
+
+/* Favicon: botón charro, la joya de filigrana típica de Salamanca */
+const FAVICON = (() => {
+  const rot = (n, step, off, el) => Array.from({ length: n }, (_, i) => `<use href="#${el}" transform="rotate(${off + i * step} 32 32)"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <defs>
+      <circle id="g" cx="32" cy="4.6" r="2.7"/>
+      <ellipse id="p" cx="32" cy="16.5" rx="4" ry="7.2"/>
+      <circle id="d" cx="32" cy="11.5" r="1.6"/>
+    </defs>
+    <g fill="#c99a4b">${rot(16, 22.5, 0, 'g')}</g>
+    <circle cx="32" cy="32" r="23.5" fill="#8a5d17"/>
+    <g fill="none" stroke="#f3d9a0" stroke-width="2.2">${rot(8, 45, 0, 'p')}</g>
+    <g fill="#f3d9a0">${rot(8, 45, 22.5, 'd')}</g>
+    <circle cx="32" cy="32" r="9.5" fill="#c99a4b" stroke="#f3d9a0" stroke-width="2"/>
+    <circle cx="32" cy="32" r="4.5" fill="#fbe7b8"/>
+  </svg>`;
+})();
+document.getElementById('favicon').href = 'data:image/svg+xml,' + encodeURIComponent(FAVICON);
+
+/* ------------------------------------------------------------------
+   DATOS DEL VIAJE (edita aquí)
+------------------------------------------------------------------- */
+const SPLITWISE_URL = 'https://www.splitwise.com/'; // sustituir por el enlace de invitación del grupo
+
+const MAP = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const ROUTE = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(b) + '&travelmode=driving';
+
+/* Qué ver en los pueblos (plan del lunes y Lugares) */
+const SEE = {
+  mogarraz: [
+    'Los retratos de los vecinos pintados en las fachadas por Florencio Maíllo',
+    'La iglesia de Nuestra Señora de las Nieves, con el campanario separado del templo',
+    'Las calles de casas serranas con entramado de madera y balcones'
+  ],
+  alberca: [
+    'La Plaza Mayor porticada, con su cruz de piedra en el centro',
+    'La iglesia de la Asunción y su púlpito de granito policromado',
+    'El marrano de San Antón, el cerdo que pasea suelto por el pueblo hasta enero',
+    'Tiendas de embutido, miel y dulces serranos'
+  ],
+  miranda: [
+    'La entrada por las puertas de la muralla',
+    'El castillo de los condes de Miranda (por fuera) y la plaza de toros cuadrada a su lado',
+    'La calle principal, estrecha y empedrada, con aleros que casi se tocan',
+    'Las vistas sobre el valle del río Francia desde la muralla'
+  ]
+};
+
+/* Webs oficiales (también en Lugares) */
+const WEB = {
+  plaza:       'https://www.turismocastillayleon.com/en/heritage-culture/main-squares/major-square-salamanca',
+  hoja:        'https://lahoja21.com',
+  clerecia:    'https://www.torresdelaclerecia.com',
+  potemkim:    'https://www.salapotemkim.com',
+  casalis:     'https://www.museocasalis.org',
+  universidad: 'https://escuelasmayores.usal.es/',
+  da2:         'http://www.domusartium2002.com/',
+  huerto:      'https://www.turismocastillayleon.com/es/patrimonio-cultura/edificios/huerto-calisto-melibea',
+  puente:      'https://www.turismocastillayleon.com/es/patrimonio-cultura/puentes/puente-romano-salamanca',
+  mogarraz:    'http://mogarraz.es',
+  alberca:     'http://www.laalberca.com',
+  miranda:     'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar'
+};
+
+const SALAMANCA = { lat: 40.9701, lon: -5.6635, name: 'Salamanca' };
+const ALBERCA   = { lat: 40.4889, lon: -6.1103, name: 'La Alberca' };
+const VALENCIA  = { lat: 39.4699, lon: -0.3763, name: 'Valencia' };
+
+const DAYS = [
+  {
+    id: '2026-12-04', tab: 'Vie 4', title: 'Viaje y primeras tapas', sub: 'Viernes 4 de diciembre · Valencia → Salamanca', wx: SALAMANCA,
+    events: [
+      { t: '15:00', h: 'Salida desde Valencia', p: 'Salimos en los 2 coches: unos 570 km por Madrid y Ávila.', route: ['Valencia', 'Salamanca'] },
+      { t: '17:30', h: 'Parada en Tarancón (A-3)', p: 'Paramos a mitad de camino: llevamos 275 km y nos quedan 294. Café y gasolina antes del tráfico de entrada a Madrid.', map: 'Tarancón, Cuenca' },
+      { t: '21:00', h: 'Llegada y entrada al alojamiento', p: 'Nos faltan los datos del alojamiento.', tag: 'pend' },
+      { t: '22:00', h: 'Tapas por el centro', p: 'Tapeamos cerca de la Plaza Mayor o, más barato, en la calle Van Dyck.', map: 'Calle Van Dyck, Salamanca' }
+    ]
+  },
+  {
+    id: '2026-12-05', tab: 'Sáb 5', title: 'Salamanca monumental y fiesta', sub: 'Sábado 5 de diciembre', wx: SALAMANCA,
+    events: [
+      { t: '10:00', h: 'Chocolate con churros', p: 'Desayunamos cerca de la Plaza Mayor.', map: 'Plaza Mayor, Salamanca' },
+      { t: '12:15', h: 'Free tour', p: 'Quedamos en la Plaza Mayor, punto de encuentro del tour.', tag: 'res', map: 'Plaza Mayor, Salamanca', web: WEB.plaza },
+      { t: '15:00', h: 'Comida en La Hoja 21', p: 'Tenemos mesa para 8.', tag: 'res', map: 'La Hoja 21, Salamanca', web: WEB.hoja },
+      { t: '16:45', h: 'Torres de la Clerecía · Scala Coeli', p: 'Subimos a las torres con la luz del atardecer; el sol se pone hacia las 17:55. El último acceso es a las 17:00: tenemos que ir directos desde la comida y con las entradas ya compradas.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', tag: 'buy', map: 'Scala Coeli, Salamanca', web: WEB.clerecia },
+      { t: '19:00', h: 'Descanso en el alojamiento', p: 'Nos duchamos y nos cambiamos para la noche.' },
+      { t: '22:00', h: 'Cena', p: 'Nos faltan el sitio y la dirección.', tag: 'pend' },
+      { t: '00:00', h: 'Fiesta en la calle Varillas', p: 'Empezamos en La Imprenta y Paniagua y terminamos en Sala Potemkim, en la calle Consuelo.', hours: ['*Potemkim: vie y sáb 23:00–06:30'], price: 'Potemkim: según el concierto', map: 'Calle Varillas, Salamanca', web: WEB.potemkim }
+    ]
+  },
+  {
+    id: '2026-12-06', tab: 'Dom 6', title: 'Monumentos a ritmo lento', sub: 'Domingo 6 de diciembre · día tranquilo', wx: SALAMANCA,
+    events: [
+      { t: '11:30', h: 'Brunch tardío', p: 'Sin despertador: café y algo contundente.' },
+      { t: '12:30', h: 'Paseo: Universidad, Conchas y catedrales', p: 'Buscamos la rana en la fachada de la Universidad desde la calle, entramos al patio de las Conchas y vemos el astronauta de la Puerta de Ramos. Por fuera es gratis; quien quiera ver la Universidad por dentro paga entrada.', hours: ['*Universidad: dom y festivos 10:00–14:00', '*Casa de las Conchas: dom 10:00–14:00', 'Catedral: 10:00–18:00 · último acceso 17:15'], price: 'Fachadas y patio de las Conchas gratis · Universidad por dentro 10 € (estudiantes 5 €)', map: 'Patio de Escuelas, Salamanca', web: WEB.universidad },
+      { t: '14:00', h: 'Comida', p: 'Menú o raciones: hornazo, farinato, embutido de Guijuelo.' },
+      { t: '15:30', h: 'Casa Lis', p: 'Vemos el museo de Art Nouveau y Art Déco, con su fachada de vidrieras sobre la muralla. Desde aquí subimos en 5 minutos a la catedral.', hours: ['*5–8 dic 11:00–20:00'], price: '7 € · estudiantes 3 €', map: 'Museo Casa Lis, Salamanca', web: WEB.casalis },
+      { t: '17:00', h: 'Ieronimus · torres de la catedral', p: 'Subimos a las torres y terrazas de la catedral para ver el atardecer sobre la ciudad; el sol se pone hacia las 17:55. Los domingos por la tarde es gratis, así que puede haber cola: mejor llegar a las 17:00.', hours: ['Todos los días 10:00–20:00 · último acceso 19:00', '*Dom 17:00–19:00 gratis'], price: 'Gratis el domingo por la tarde · resto 6 € (reducida 5 €)', map: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es' },
+      { t: '18:45', h: 'Huerto de Calixto y Melibea', p: 'Paseamos por el jardín sobre la muralla, iluminado por Navidad.', hours: ['*Iluminado 18:30–22:00 (26 nov–5 ene)'], price: 'Gratis', map: 'Huerto de Calixto y Melibea, Salamanca', web: WEB.huerto },
+      { t: '19:30', h: 'Puente Romano', p: 'Bajamos al Tormes para ver las catedrales iluminadas desde el puente.', hours: ['Siempre abierto'], price: 'Gratis', map: 'Puente Romano, Salamanca', web: WEB.puente },
+      { t: '21:00', h: 'Tapas y noche corta', p: 'Mañana salimos en coche a las 09:30.' }
+    ]
+  },
+  {
+    id: '2026-12-07', tab: 'Lun 7', title: 'Ruta por la Sierra de Francia', sub: 'Lunes 7 de diciembre · excursión en coche', wx: ALBERCA,
+    alert: true,
+    events: [
+      { t: '09:30', h: 'Salida hacia Mogarraz', p: 'Hacemos unos 75 km, 1 h 15 min por carreteras de sierra.', route: ['Salamanca', 'Mogarraz'] },
+      { t: '10:45', h: 'Mogarraz', p: 'Paseamos algo más de una hora por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
+      { t: '12:15', h: 'La Alberca', p: 'Está a 10 minutos en coche. Paseamos antes de comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', map: 'Plaza Mayor, La Alberca', web: WEB.alberca },
+      { t: '14:00', h: 'Comida en La Alberca', p: 'Comemos cocina serrana: patatas meneás, embutido, carne a la brasa.' },
+      { t: '16:00', h: 'Miranda del Castañar', p: 'Subimos al pueblo amurallado sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', map: 'Miranda del Castañar', web: WEB.miranda },
+      { t: '17:30', h: 'Vuelta a Salamanca', p: 'Salimos antes de que anochezca en la sierra; el sol se pone hacia las 17:55.', route: ['Miranda del Castañar', 'Salamanca'] },
+      { t: '21:00', h: 'Cena de despedida', p: 'Nuestra última noche en Salamanca.' }
+    ]
+  },
+  {
+    id: '2026-12-08', tab: 'Mar 8', title: 'Vuelta a Valencia', sub: 'Martes 8 de diciembre · Salamanca → Valencia', wx: SALAMANCA,
+    events: [
+      { t: '09:00', h: 'Desayuno y salida del alojamiento', p: 'Nos falta confirmar a qué hora tenemos que dejar el alojamiento.', tag: 'pend' },
+      { t: '10:00', h: 'Salida hacia Valencia', p: 'Tenemos unas 5 h 30 min de coche más 1 h para comer.', route: ['Salamanca', 'Valencia'] },
+      { t: '13:00', h: 'Comida en Tarancón (A-3)', p: 'Llevamos unas 3 h y nos quedan unas 2 h 30 min, con Madrid ya atrás. Salimos sobre las 14:00.', map: 'Tarancón, Cuenca' },
+      { t: '16:30', h: 'Llegada a Valencia', p: 'Llegamos antes de las 17:00, con media hora de margen.' }
+    ]
+  }
+];
+
+/* Fotos de Wikimedia Commons (créditos al pie) */
+const W = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+const IMG = {
+  universidad: W + '6/64/Salamanca_-_Universidad%2C_Escuelas_Mayores%2C_fachada_06.jpg/960px-Salamanca_-_Universidad%2C_Escuelas_Mayores%2C_fachada_06.jpg',
+  catedral:    W + '7/7b/2026-05-28_Catedral_Nueva_de_Salamanca_6.jpg/960px-2026-05-28_Catedral_Nueva_de_Salamanca_6.jpg',
+  clerecia:    W + '8/80/2026-05-27_Church_of_la_Clerec%C3%ADa%2C_Salamanca_1.jpg/960px-2026-05-27_Church_of_la_Clerec%C3%ADa%2C_Salamanca_1.jpg',
+  conchas:     W + '5/50/Exterior_of_the_Casa_de_las_Conchas_%28Salamanca%29%2C_Espa%C3%B1a%2C_2016_01.jpg/960px-Exterior_of_the_Casa_de_las_Conchas_%28Salamanca%29%2C_Espa%C3%B1a%2C_2016_01.jpg',
+  huerto:      W + '9/9f/Salamanca_-_Huerto_de_Calixto_y_Melibea_03.jpg/960px-Salamanca_-_Huerto_de_Calixto_y_Melibea_03.jpg',
+  puente:      W + '0/0b/Puente_Romano_%28Salamanca%29_%2839588141732%29.jpg/960px-Puente_Romano_%28Salamanca%29_%2839588141732%29.jpg',
+  casalis:     W + '0/0f/Fachada_de_la_Casa_Lis%2C_Salamanca.jpg/960px-Fachada_de_la_Casa_Lis%2C_Salamanca.jpg',
+  esteban:     W + 'd/da/P%C3%B3rtico_del_Convento_de_San_Esteban_%28Salamanca%29.jpg/960px-P%C3%B3rtico_del_Convento_de_San_Esteban_%28Salamanca%29.jpg',
+  mogarraz:    W + '2/27/Mogarraz_-_036_%2832493452093%29.jpg/960px-Mogarraz_-_036_%2832493452093%29.jpg',
+  alberca:     W + '4/48/La_Alberca_-_r%C3%BAa_2.jpg/960px-La_Alberca_-_r%C3%BAa_2.jpg',
+  miranda:     W + '4/47/Miranda_del_Casta%C3%B1ar%2C_Salamanca.jpg/960px-Miranda_del_Casta%C3%B1ar%2C_Salamanca.jpg',
+  batuecas:    W + '4/46/Valle_del_r%C3%ADo_Batuecas_%2814_de_abril_de_2017%2C_Parque_Natural_de_las_Batuecas_y_Sierra_de_Francia%29_02.jpg/960px-Valle_del_r%C3%ADo_Batuecas_%2814_de_abril_de_2017%2C_Parque_Natural_de_las_Batuecas_y_Sierra_de_Francia%29_02.jpg',
+  sanmartin:   W + '8/8d/San_Martin_del_Casta%C3%B1ar_01_by-dpc.jpg/960px-San_Martin_del_Casta%C3%B1ar_01_by-dpc.jpg',
+  hornazo:     W + 'c/c0/Hornazo_de_Salamanca.jpg/960px-Hornazo_de_Salamanca.jpg',
+  prior:       W + '3/30/Calle_de_Prior_-_panoramio.jpg/960px-Calle_de_Prior_-_panoramio.jpg'
+};
+
+const CREDITS = [
+  'Plaza Mayor: muffinn (CC BY 2.0)',
+  'Universidad, Huerto de Calixto y hornazo: Zarateman (CC0)',
+  'Catedral y Clerecía: Alexkom000 (CC BY 4.0)',
+  'Casa de las Conchas: Benjamín Núñez González (CC BY-SA 4.0)',
+  'Puente Romano: manuelfouce & anaramos (CC BY 2.0)',
+  'Casa Lis y San Esteban: José Luis Filpo Cabana (CC BY-SA 4.0)',
+  'Mogarraz: Luis Rogelio HM (CC BY-SA 2.0)',
+  'La Alberca: Estevoaei (CC BY-SA 4.0)',
+  'Miranda del Castañar: Jorge Tomé Hernando (CC BY-SA 2.0)',
+  'Las Batuecas: Discasto (CC BY-SA 4.0)',
+  'San Martín del Castañar: David Perez (CC BY 4.0)',
+  'Calle Prior: Ricardo Ricote Rodríguez (CC BY 3.0)'
+];
+
+const PLACES = [
+  // hours: una línea por franja; '*' delante = la que nos afecta según el plan (sale en negrita)
+  // days: días del plan en que vamos; extra: true = opcional si sobra tiempo
+  { cat: 'Monumentos', h: 'Plaza Mayor', p: 'Plaza barroca del siglo XVIII. Aquí quedamos para el free tour.', hours: ['Siempre abierta'], price: 'Gratis', days: ['Sáb'], q: 'Plaza Mayor, Salamanca', web: 'https://www.turismocastillayleon.com/en/heritage-culture/main-squares/major-square-salamanca', ico: 'monument' },
+  { cat: 'Monumentos', h: 'Universidad · Escuelas Mayores', p: 'Fachada plateresca con la rana escondida. Pasamos el domingo a mediodía: la fachada la vemos gratis desde la calle y por dentro se paga.', hours: ['Lun–sáb 10:00–19:00', '*Dom y festivos 10:00–14:00'], price: '10 € · estudiantes 5 €', days: ['Dom'], q: 'Universidad de Salamanca Escuelas Mayores', web: 'https://escuelasmayores.usal.es/', img: 'universidad' },
+  { cat: 'Monumentos', h: 'Catedral Nueva y Vieja', p: 'Dos catedrales unidas, con el astronauta de la Puerta de Ramos.', hours: ['*Todos los días 10:00–18:00', 'Último acceso 17:15'], price: '10 € · estudiantes 9 €', days: ['Dom'], q: 'Catedral Nueva de Salamanca', web: 'https://catedralsalamanca.org/visita-cultural/', img: 'catedral' },
+  { cat: 'Monumentos', h: 'Ieronimus · torres de la catedral', p: 'Recorrido por las torres y terrazas de la catedral. Subimos el domingo a ver el atardecer.', hours: ['Todos los días 10:00–20:00 · último acceso 19:00', '*Dom 17:00–19:00 gratis'], price: '6 € · reducida 5 €', days: ['Dom'], q: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es', ico: 'monument' },
+  { cat: 'Monumentos', h: 'Clerecía · Scala Coeli', p: 'Subida a las torres con vista sobre las catedrales.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', days: ['Sáb'], q: 'Scala Coeli, Salamanca', web: 'https://www.torresdelaclerecia.com', img: 'clerecia' },
+  { cat: 'Monumentos', h: 'Casa de las Conchas', p: 'Fachada de conchas y patio gótico. Es biblioteca pública.', hours: ['Sáb 9:00–14:00 y 16:00–19:00', '*Dom 10:00–14:00', 'Dom tarde 16:00–19:00'], price: 'Gratis', days: ['Dom'], q: 'Casa de las Conchas, Salamanca', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/palacios/casa-conchas', img: 'conchas' },
+  { cat: 'Monumentos', h: 'Huerto de Calixto y Melibea', p: 'Jardín sobre la muralla junto a la Catedral Vieja, iluminado por Navidad.', hours: ['*18:30–22:00 del 26 nov al 5 ene'], price: 'Gratis', days: ['Dom'], q: 'Huerto de Calixto y Melibea', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/edificios/huerto-calisto-melibea', img: 'huerto' },
+  { cat: 'Monumentos', h: 'Puente Romano', p: 'Puente sobre el Tormes con vista a las catedrales.', hours: ['Siempre abierto'], price: 'Gratis', days: ['Dom'], q: 'Puente Romano, Salamanca', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/puentes/puente-romano-salamanca', img: 'puente' },
+  { cat: 'Monumentos', h: 'Casa Lis', p: 'Museo de Art Nouveau y Art Déco.', hours: ['*5–8 dic 11:00–20:00'], price: '7 € · estudiantes 3 €', days: ['Dom'], q: 'Museo Casa Lis, Salamanca', web: 'https://www.museocasalis.org', img: 'casalis' },
+  { cat: 'Monumentos', h: 'DA2 Domus Artium', p: 'Arte contemporáneo en la antigua cárcel provincial, a unos 20 minutos a pie del centro.', hours: ['*Sáb, dom y festivos 11:00–15:00 y 17:00–21:00', 'Lunes cerrado'], price: 'Gratis', days: ['Dom'], extra: true, q: 'DA2 Domus Artium 2002, Salamanca', web: 'http://www.domusartium2002.com/', ico: 'monument' },
+  { cat: 'Monumentos', h: 'Convento de San Esteban', p: 'Portada plateresca a cinco minutos de las catedrales.', hours: ['Invierno 10:00–13:15 y 16:00–17:15'], price: '4,75 € · reducida 3,75 €', days: ['Dom'], extra: true, q: 'Convento de San Esteban, Salamanca', web: 'http://www.conventosanesteban.es/', img: 'esteban' },
+
+  { cat: 'Comer', h: 'La Hoja 21', p: 'Bodega restaurante en la calle San Pablo. Tenemos mesa el sábado a las 15:00.', days: ['Sáb'], q: 'La Hoja 21, Salamanca', web: 'https://lahoja21.com', ico: 'food' },
+  { cat: 'Comer', h: 'Calle Van Dyck', p: 'Zona de tapeo con precios de barrio, para la primera noche.', days: ['Vie'], q: 'Calle Van Dyck, Salamanca', ico: 'food' },
+  { cat: 'Comer', h: 'Platos para probar', p: 'Hornazo, farinato, chanfaina, patatas meneás, jamón de Guijuelo y ternera morucha.', days: ['Todos los días'], img: 'hornazo' },
+
+  { cat: 'Salir', h: 'Calle Varillas', p: 'La calle de la noche del sábado.', days: ['Sáb'], q: 'Calle Varillas, Salamanca', ico: 'drink' },
+  { cat: 'Salir', h: 'La Imprenta', p: 'Bar de copas de nuestra ruta del sábado.', days: ['Sáb'], q: 'La Imprenta, Calle Varillas, Salamanca', ico: 'drink' },
+  { cat: 'Salir', h: 'Paniagua', p: 'Bar de copas de nuestra ruta del sábado.', days: ['Sáb'], q: 'Paniagua, Calle Varillas, Salamanca', ico: 'drink' },
+  { cat: 'Salir', h: 'Sala Potemkim', p: 'Sala de conciertos y discoteca en la calle Consuelo.', hours: ['Jue 23:00–05:30', '*Vie y sáb 23:00–06:30'], price: 'Según el concierto', days: ['Sáb'], q: 'Sala Potemkim, Calle Consuelo, Salamanca', web: 'https://www.salapotemkim.com', ico: 'drink' },
+  { cat: 'Salir', h: 'Calle Prior', p: 'Calle de bares junto a la Plaza Mayor, por si queremos cambiar de zona.', days: ['Sáb'], extra: true, q: 'Calle Prior, Salamanca', img: 'prior' },
+
+  { cat: 'Pueblos', h: 'Mogarraz', p: 'Pueblo serrano con los retratos de sus vecinos en las fachadas.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'Mogarraz, Salamanca', web: 'http://mogarraz.es', img: 'mogarraz' },
+  { cat: 'Pueblos', h: 'La Alberca', p: 'Conjunto histórico serrano. Aquí paramos a comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'La Alberca, Salamanca', web: 'http://www.laalberca.com', img: 'alberca' },
+  { cat: 'Pueblos', h: 'Miranda del Castañar', p: 'Pueblo amurallado con castillo sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'Miranda del Castañar', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar', img: 'miranda' },
+  { cat: 'Pueblos', h: 'Valle de Las Batuecas', p: 'Plan B si nos sobra tiempo: mirador y paseo corto desde La Alberca.', hours: ['Valle siempre abierto','*Casa del Parque cerrada los lunes'], price: 'Gratis', days: ['Lun'], extra: true, q: 'Las Batuecas', web: 'https://www.turismocastillayleon.com/es/naturaleza/parque-natural-batuecas-sierra-francia', img: 'batuecas' },
+  { cat: 'Pueblos', h: 'San Martín del Castañar', p: 'Castillo con el cementerio del pueblo dentro de sus muros.', hours: ['Castillo jue–dom 11:00–14:00 y 17:00–20:00', '*Lunes cerrado: solo lo vemos por fuera'], price: 'Gratis', days: ['Lun'], extra: true, q: 'San Martín del Castañar', web: 'https://xn--sanmartindelcastaar-c4b.es/castillo-de-la-biosfera/', img: 'sanmartin' }
+];
+
+const CHECKLIST = [
+  { g: 'Documentación', items: ['DNI', 'Carné de conducir', 'Papeles y seguro de los coches', 'Tarjeta sanitaria'] },
+  { g: 'Ropa', items: ['Abrigo, gorro y guantes (noches cerca de 0°)', 'Calzado cómodo para empedrado', 'Ropa para salir el sábado', 'Paraguas o chubasquero'] },
+  { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo'] },
+  { g: 'Varios', items: ['Cargador y batería externa', 'Algo de efectivo para los pueblos', 'Ibuprofeno y suero para el domingo'] },
+  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Confirmar la cena del sábado', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes'] }
+];
+
+/* ------------------------------------------------------------------
+   UTILIDADES
+------------------------------------------------------------------- */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mapBtn = (href, label) => `<a class="mini" target="_blank" rel="noopener" href="${href}">${label} ${ICON.arrow}</a>`;
+const iconBtn = (href, ico, label) => `<a class="ibtn" target="_blank" rel="noopener" href="${href}" aria-label="${esc(label)}" title="${esc(label)}">${ICON[ico]}</a>`;
+
+$('#placeCount').textContent = `${PLACES.length} sitios entre la ciudad y la sierra, con el día en que vamos.`;
+$('#photoCredits').innerHTML = CREDITS.map(c => `<li>${esc(c)}</li>`).join('');
+
+/* ------------------------------------------------------------------
+   NAVEGACIÓN INFERIOR
+------------------------------------------------------------------- */
+// El tercer valor, si existe, es un enlace externo (Cuentas abre Splitwise)
+const VIEWS = [['inicio', 'Inicio'], ['plan', 'Plan'], ['lugares', 'Lugares'], ['cuentas', 'Cuentas', SPLITWISE_URL], ['lista', 'Lista']];
+$('#nav').innerHTML = VIEWS.map(([k, l, ext]) => ext
+  ? `<a href="${ext}" target="_blank" rel="noopener" aria-label="${l}: abrir Splitwise">${ICON[k]}${l}</a>`
+  : `<button type="button" data-view="${k}">${ICON[k]}${l}</button>`).join('');
+
+function showView(name) {
+  if (!VIEWS.some(v => v[0] === name && !v[2])) name = 'inicio';
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+  document.querySelectorAll('#nav button').forEach(b => {
+    const on = b.dataset.view === name;
+    b.classList.toggle('on', on);
+    on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  });
+  document.body.classList.toggle('compact', name !== 'inicio');
+  store.set('sal-view', name);
+  window.scrollTo(0, 0);
+}
+$('#nav').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) showView(b.dataset.view);
+});
+
+/* ------------------------------------------------------------------
+   TIEMPO (Open-Meteo, sin clave)
+------------------------------------------------------------------- */
+const WX = {};
+const WX_ICON = c =>
+  c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' :
+  c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌧️' : c <= 86 ? '🌨️' : '⛈️';
+
+async function loadWeather(loc) {
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+    '&timezone=Europe%2FMadrid&start_date=2026-12-04&end_date=2026-12-08';
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('sin datos');
+    const j = await r.json();
+    WX[loc.name] = {};
+    j.daily.time.forEach((d, i) => {
+      WX[loc.name][d] = {
+        ico: WX_ICON(j.daily.weather_code[i]),
+        max: Math.round(j.daily.temperature_2m_max[i]) || 0,
+        min: Math.round(j.daily.temperature_2m_min[i]) || 0,
+        rain: j.daily.precipitation_probability_max[i]
+      };
+    });
+    renderDay(currentDay);
+    renderCompare();
+  } catch (e) { /* sin previsión: no se muestra nada */ }
+}
+
+function wxChip(day) {
+  const w = WX[day.wx.name] && WX[day.wx.name][day.id];
+  if (!w) return '';
+  const rain = w.rain != null && w.rain >= 20 ? ` · 💧${w.rain}%` : '';
+  return `<span class="wx" title="Previsión en ${esc(day.wx.name)}">${w.ico} ${w.max}° / ${w.min}°${rain}</span>`;
+}
+
+/* ------------------------------------------------------------------
+   PLAN POR DÍAS
+------------------------------------------------------------------- */
+const todayISO = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+let currentDay = DAYS.findIndex(d => d.id === todayISO);
+if (currentDay < 0) currentDay = store.get('sal-day', 1);
+if (!(currentDay >= 0 && currentDay < DAYS.length)) currentDay = 1;
+
+$('#dayTabs').innerHTML = DAYS.map((d, i) => `<button type="button" class="tab" data-i="${i}">${d.tab}</button>`).join('');
+$('#dayTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  currentDay = +b.dataset.i;
+  store.set('sal-day', currentDay);
+  renderDay(currentDay);
+});
+
+const TAGS = {
+  res: '<span class="tag">Reserva</span>',
+  pend: '<span class="tag pend">Pendiente</span>',
+  hours: '<span class="tag hours">Confirmar horario</span>',
+  buy: '<span class="tag pend">Comprar entradas online</span>'
+};
+// Horarios (una franja por línea, '*' = la que nos afecta, en negrita) y precio en la última línea
+const linesHTML = (hours, price) => {
+  const l = [...(hours || []), ...(price ? [price] : [])]
+    .map(x => x.startsWith('*') ? `<b>${esc(x.slice(1))}</b>` : esc(x)).join('<br>');
+  return l ? `<div class="lines">${l}</div>` : '';
+};
+// Puntos de interés («Qué vemos»)
+const seeHTML = see => see ? `<div class="see"><b>Qué vemos</b><ul>${see.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : '';
+
+function renderDay(i) {
+  const d = DAYS[i];
+  document.querySelectorAll('#dayTabs .tab').forEach((t, k) => {
+    t.classList.toggle('on', k === i);
+    k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current');
+  });
+
+  $('#dayAlert').innerHTML = d.alert
+    ? `<div class="alert"><b>Carreteras de sierra en diciembre</b>Podemos encontrar hielo o nieve, sobre todo a primera hora. Miramos el estado antes de salir en <a target="_blank" rel="noopener" href="https://infocar.dgt.es/etraffic/">Infocar DGT</a> y llevamos cadenas o fundas.</div>`
+    : '';
+
+  const evs = d.events.map(ev => {
+    const icons = (ev.route ? iconBtn(ROUTE(ev.route[0], ev.route[1]), 'route', `Ruta en coche: ${ev.route[0]} → ${ev.route[1]}`) : '')
+                + (ev.map ? iconBtn(MAP(ev.map), 'lugares', 'Ver ' + ev.h + ' en el mapa') : '')
+                + (ev.web ? iconBtn(ev.web, 'web', 'Web oficial de ' + ev.h) : '');
+    const meta = ev.tag ? TAGS[ev.tag] : '';
+    return `<div class="ev ${ev.tag === 'res' ? 'res' : ''}">
+      <time>${ev.t}</time>
+      <div><h4>${esc(ev.h)}</h4><p>${esc(ev.p)}</p>${seeHTML(ev.see)}${linesHTML(ev.hours, ev.price)}<div class="meta">${meta}</div></div>
+      <div class="ev-actions">${icons}</div>
+    </div>`;
+  }).join('');
+
+  $('#dayBody').innerHTML = `
+    <div class="sec-title"><span>${esc(d.title)}</span>${wxChip(d)}</div>
+    <div class="day-sub">${esc(d.sub)}${d.wx === ALBERCA ? ' · tiempo en La Alberca' : ''}</div>
+    <div style="margin-top:4px">${evs}</div>`;
+}
+
+/* ------------------------------------------------------------------
+   LUGARES
+------------------------------------------------------------------- */
+const CATS = ['Todos', ...new Set(PLACES.map(p => p.cat))];
+let currentCat = 'Todos';
+// Filtro por día: los «Todos los días» salen en cualquier día
+const PDAYS = [['', 'Cualquier día'], ['Vie', 'Vie 4'], ['Sáb', 'Sáb 5'], ['Dom', 'Dom 6'], ['Lun', 'Lun 7']];
+let currentPDay = '';
+const onDay = p => !currentPDay || p.days.includes(currentPDay) || p.days.includes('Todos los días');
+const FALLBACK = { Monumentos: 'monument', Comer: 'food', Salir: 'drink', Pueblos: 'monument' };
+
+function renderPlaces() {
+  const cls = c => 'c-' + c.toLowerCase();
+  $('#placeChips').innerHTML = CATS.map(c => `<button type="button" class="tab ${c === 'Todos' ? '' : cls(c)} ${c === currentCat ? 'on' : ''}" data-c="${c}" aria-pressed="${c === currentCat}">${c}</button>`).join('');
+  $('#placeDays').innerHTML = PDAYS.map(([k, l]) => `<button type="button" class="tab ${k === currentPDay ? 'on' : ''}" data-d="${k}" aria-pressed="${k === currentPDay}">${l}</button>`).join('');
+  const list = PLACES.filter(p => (currentCat === 'Todos' || p.cat === currentCat) && onDay(p));
+  if (!list.length) { $('#placeList').innerHTML = '<p class="empty">Ese día no vamos a ningún sitio de esta categoría.</p>'; return; }
+  $('#placeList').innerHTML = list.map(p => {
+    const thumb = p.img
+      ? `<div class="thumb ${cls(p.cat)}" data-ico="${FALLBACK[p.cat]}"><img src="${IMG[p.img]}" alt="${esc(p.h)}" loading="lazy"></div>`
+      : `<div class="thumb ${cls(p.cat)}">${ICON[p.ico]}</div>`;
+    const icons = (p.q ? iconBtn(MAP(p.q), 'lugares', 'Ver ' + p.h + ' en el mapa') : '')
+                + (p.web ? iconBtn(p.web, 'web', 'Web oficial de ' + p.h) : '');
+    const days = p.days.map(d => `<span class="day">${esc(d)}</span>`).join('') + (p.extra ? '<span class="day extra">Extra</span>' : '');
+    return `<div class="place">
+      ${thumb}
+      <div>
+        <h4>${esc(p.h)}</h4><p>${esc(p.p)}</p>${seeHTML(p.see)}${linesHTML(p.hours, p.price)}
+        <div class="meta"><span class="cat ${cls(p.cat)}">${esc(p.cat)}</span>${days}</div>
+      </div>
+      <div class="ev-actions">${icons}</div>
+    </div>`;
+  }).join('');
+  // Si una foto no carga, se muestra el icono de su categoría
+  document.querySelectorAll('#placeList .thumb img').forEach(img => {
+    img.addEventListener('error', () => { const t = img.parentElement; t.innerHTML = ICON[t.dataset.ico]; });
+  });
+}
+$('#placeChips').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  currentCat = b.dataset.c;
+  renderPlaces();
+  const on = $('#placeChips .tab.on');
+  if (on) on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+});
+$('#placeDays').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  currentPDay = b.dataset.d;
+  renderPlaces();
+  const on = $('#placeDays .tab.on');
+  if (on) on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+});
+
+/* ------------------------------------------------------------------
+   CUENTAS
+------------------------------------------------------------------- */
+/* ------------------------------------------------------------------
+   INICIO
+------------------------------------------------------------------- */
+const SUMMARY = [
+  'Salida a las 15:00, parada en Tarancón y tapas al llegar',
+  'Free tour, La Hoja 21, Scala Coeli y fiesta en Varillas',
+  'Universidad por fuera, Casa Lis, Ieronimus al atardecer y Puente Romano',
+  'Mogarraz, La Alberca y Miranda del Castañar',
+  'Salida a las 10:00 y comida en Tarancón'
+];
+$('#daySummary').innerHTML = DAYS.map((d, i) => `
+  <button type="button" class="rowbtn" data-day="${i}">
+    <b>${d.tab}</b>
+    <div><strong>${esc(d.title)}</strong><span>${esc(SUMMARY[i])}</span></div>
+    <span class="chev">${ICON.chev}</span>
+  </button>`).join('');
+$('#daySummary').addEventListener('click', e => {
+  const b = e.target.closest('.rowbtn');
+  if (!b) return;
+  currentDay = +b.dataset.day;
+  store.set('sal-day', currentDay);
+  renderDay(currentDay);
+  showView('plan');
+});
+
+const GUIDE = [
+  ['plan', 'Plan', 'Lo que hacemos cada día hora a hora, con reservas, rutas en coche, mapa, web oficial y el tiempo previsto.'],
+  ['lugares', 'Lugares', `Los ${PLACES.length} sitios que vemos, por categoría y por día, con horarios, precios y foto.`],
+  ['cuentas', 'Cuentas', 'Abrimos Splitwise para apuntar y repartir los gastos entre los 8.'],
+  ['lista', 'Lista', 'Nuestro equipaje y pendientes. Lo que marcamos se guarda en cada móvil.']
+];
+$('#sectionGuide').innerHTML = GUIDE.map(([k, l, d]) => {
+  const inner = `<span class="ico">${ICON[k]}</span><div><strong>${l}</strong><span>${esc(d)}</span></div><span class="chev">${k === 'cuentas' ? ICON.arrow : ICON.chev}</span>`;
+  return k === 'cuentas'
+    ? `<a class="rowbtn" href="${SPLITWISE_URL}" target="_blank" rel="noopener">${inner}</a>`
+    : `<button type="button" class="rowbtn" data-go="${k}">${inner}</button>`;
+}).join('');
+// Consejos de ropa: mismo icono a la izquierda que en «Qué hay en cada sección»
+document.querySelectorAll('.tips li[data-ico]').forEach(li => {
+  li.innerHTML = `<span class="ico">${ICON[li.dataset.ico]}</span><div>${li.innerHTML}</div>`;
+});
+$('#sectionGuide').addEventListener('click', e => {
+  const b = e.target.closest('button.rowbtn');
+  if (b) showView(b.dataset.go);
+});
+
+/* Comparativa de temperaturas: previsión consultada el 29 nov; se actualiza en directo si hay conexión */
+const WX_SNAPSHOT = {
+  Valencia:  { '2026-12-04': [14, 11], '2026-12-05': [17, 11], '2026-12-06': [16, 9], '2026-12-07': [14, 9], '2026-12-08': [15, 8] },
+  Salamanca: { '2026-12-04': [10, 2],  '2026-12-05': [9, 3],   '2026-12-06': [5, 1],  '2026-12-07': [8, 0], '2026-12-08': [10, -1] }
+};
+function renderCompare() {
+  const live = WX.Valencia && WX.Salamanca;
+  const get = (city, id) => live
+    ? (WX[city][id] ? [WX[city][id].max, WX[city][id].min] : null)
+    : WX_SNAPSHOT[city][id];
+  const rows = DAYS.map(d => {
+    const v = get('Valencia', d.id), s = get('Salamanca', d.id);
+    if (!v || !s) return '';
+    return `<tr><td>${d.tab}</td><td>${v[0]}° / ${v[1]}°</td><td class="sal">${s[0]}° / ${s[1]}°</td><td class="diff">${s[0] - v[0]}°</td></tr>`;
+  }).join('');
+  $('#wxCompare').innerHTML = `<tr><th>Día</th><th>Valencia</th><th>Salamanca</th><th>Máx.</th></tr>${rows}`;
+  $('#wxNote').textContent = (live ? 'Previsión en directo de Open-Meteo.' : 'Previsión de Open-Meteo consultada el 29 de noviembre.') +
+    ' Máxima / mínima en °C; la última columna es la diferencia de máximas.';
+}
+renderCompare();
+
+/* ------------------------------------------------------------------
+   CHECKLIST (se guarda en este móvil)
+------------------------------------------------------------------- */
+let checks = store.get('sal-checks', {});
+let custom = store.get('sal-custom', []);
+const GROUPS = CHECKLIST.map(g => g.g);
+// Los añadidos antiguos (sin categoría) pasan a «Varios»
+custom.forEach(c => { if (!GROUPS.includes(c.g)) c.g = 'Varios'; });
+
+/* Pestañas fijas de categorías: saltan a cada grupo y marcan en cuál estás */
+const SHORT = { 'Documentación': 'Documentos', 'Pendiente antes de salir': 'Pendiente' };
+$('#listTabs').innerHTML = GROUPS.map((g, i) => `<button type="button" class="tab" data-g="${i}">${esc(SHORT[g] || g)}</button>`).join('');
+const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function markListTab(i) {
+  document.querySelectorAll('#listTabs .tab').forEach((t, k) => {
+    t.classList.toggle('on', k === i);
+    k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current');
+  });
+  const t = document.querySelectorAll('#listTabs .tab')[i], bar = $('#listTabs');
+  if (t) bar.scrollLeft = t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2;
+}
+let spyLock = 0;     // mientras se desplaza tras tocar una pestaña, se respeta esa pestaña
+let lastTapped = null;
+$('#listTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  markListTab(+b.dataset.g);
+  lastTapped = +b.dataset.g;
+  spyLock = Date.now() + 900;
+  document.getElementById('g-' + b.dataset.g).scrollIntoView({ behavior: smooth(), block: 'start' });
+});
+window.addEventListener('scroll', () => {
+  if (!$('#v-lista').classList.contains('on') || Date.now() < spyLock) return;
+  const limit = $('#listTabs').getBoundingClientRect().bottom + 20;
+  let cur = 0;
+  GROUPS.forEach((g, i) => { const el = document.getElementById('g-' + i); if (el && el.getBoundingClientRect().top <= limit) cur = i; });
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const last = document.getElementById('g-' + (GROUPS.length - 1));
+  if (atBottom) {
+    // Al final de la página los últimos grupos no llegan arriba: se marca el que tocaste o, si no, el último
+    const tapped = lastTapped != null && document.getElementById('g-' + lastTapped);
+    if (tapped && tapped.getBoundingClientRect().top < window.innerHeight && lastTapped > cur) cur = lastTapped;
+    else if (lastTapped == null && last && last.getBoundingClientRect().top < window.innerHeight) cur = GROUPS.length - 1;
+  } else if (cur < (lastTapped ?? -1)) {
+    lastTapped = null;
+  }
+  markListTab(cur);
+}, { passive: true });
+
+$('#addGroup').innerHTML = GROUPS.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+const lastGroup = store.get('sal-addgroup', 'Varios');
+if (GROUPS.includes(lastGroup)) $('#addGroup').value = lastGroup;
+
+function renderChecklist() {
+  $('#checklist').innerHTML = CHECKLIST.map((grp, gi) => {
+    const fixed = grp.items.map((it, ii) => {
+      const id = 'b' + gi + '-' + ii;
+      return `<div class="check ${checks[id] ? 'done' : ''}" data-id="${id}" role="checkbox" tabindex="0" aria-checked="${!!checks[id]}"><div class="box"></div><span>${esc(it)}</span></div>`;
+    }).join('');
+    const mine = custom.map((it, i) => it.g !== grp.g ? '' :
+      `<div class="check mine ${it.done ? 'done' : ''}" data-c="${i}" role="checkbox" tabindex="0" aria-checked="${!!it.done}" aria-label="${esc(it.t)} (añadido por ti)"><div class="box"></div><span>${esc(it.t)}</span><button type="button" class="del" data-del="${i}" aria-label="Borrar ${esc(it.t)}">${ICON.close}</button></div>`).join('');
+    return `<div class="group-title" id="g-${gi}">${esc(grp.g)}</div>${fixed}${mine}`;
+  }).join('');
+
+  const total = CHECKLIST.reduce((n, g) => n + g.items.length, 0) + custom.length;
+  const done = Object.values(checks).filter(Boolean).length + custom.filter(c => c.done).length;
+  $('#progressBar').style.width = total ? (done / total * 100) + '%' : '0';
+  $('#listCount').textContent = `${done} de ${total} hechas · se guarda en este móvil`;
+}
+
+function toggleFixed(row) {
+  checks[row.dataset.id] = !checks[row.dataset.id];
+  store.set('sal-checks', checks);
+  renderChecklist();
+}
+function toggleCustom(row) {
+  custom[+row.dataset.c].done = !custom[+row.dataset.c].done;
+  store.set('sal-custom', custom);
+  renderChecklist();
+}
+
+$('#checklist').addEventListener('click', e => {
+  const del = e.target.closest('.del');
+  if (del) {
+    custom.splice(+del.dataset.del, 1);
+    store.set('sal-custom', custom);
+    renderChecklist();
+    return;
+  }
+  const r = e.target.closest('.check');
+  if (!r) return;
+  r.dataset.id ? toggleFixed(r) : toggleCustom(r);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  const r = e.target.closest && e.target.closest('.check');
+  if (!r || e.target.closest('.del')) return;
+  e.preventDefault();
+  r.dataset.id ? toggleFixed(r) : toggleCustom(r);
+});
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('#addInput').value.trim();
+  if (!t) return;
+  const g = $('#addGroup').value;
+  custom.push({ t, done: false, g });
+  store.set('sal-custom', custom);
+  store.set('sal-addgroup', g);
+  $('#addInput').value = '';
+  renderChecklist();
+});
+$('#resetBtn').addEventListener('click', () => {
+  if (!confirm('¿Desmarcar todas las casillas?')) return;
+  checks = {};
+  custom.forEach(c => c.done = false);
+  store.set('sal-checks', checks);
+  store.set('sal-custom', custom);
+  renderChecklist();
+});
+
+/* ------------------------------------------------------------------
+   ARRANQUE
+------------------------------------------------------------------- */
+renderDay(currentDay);
+renderPlaces();
+renderChecklist();
+markListTab(0);
+showView(store.get('sal-view', 'inicio'));
+loadWeather(SALAMANCA);
+loadWeather(ALBERCA);
+loadWeather(VALENCIA);
+</script>
+</body>
+</html>
