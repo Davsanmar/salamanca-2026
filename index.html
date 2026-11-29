@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fbf6ea">
 <meta name="description" content="Guía del viaje a Salamanca y la Sierra de Francia, del 4 al 8 de diciembre de 2026: plan por días, lugares, cuentas en Splitwise y lista de equipaje.">
 <meta property="og:title" content="Salamanca · 4–8 dic 2026">
-<meta property="og:description" content="Plan por días, lugares con mapa y lista de equipaje para 8 viajeros.">
+<meta property="og:description" content="Plan por días, lugares con mapa y lista de equipaje para el grupo.">
 <meta property="og:type" content="website">
 <title>Salamanca · Puente de diciembre</title>
 <link rel="icon" type="image/svg+xml" id="favicon" href="data:,">
@@ -149,7 +149,8 @@
 
   /* ---------- Eventos ---------- */
   .ev { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .ev-actions { display: flex; gap: 6px; align-items: flex-start; }
+  /* Iconos de mapa / web / ruta en columna, como en Lugares, para dejar más ancho al texto */
+  .ev-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .ev-actions:empty { display: none; }
   .ev:last-child { border-bottom: 0; }
   .ev time { font-size: .86rem; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 1px; }
@@ -220,7 +221,6 @@
   .links { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .place { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .place .ev-actions { flex-direction: column; }
   @media (max-width: 359px) { .place { grid-template-columns: 52px 1fr auto; gap: 10px; } .place .thumb { width: 52px; height: 52px; } }
   .lines { font-size: .8rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
   .lines b { color: var(--ink); font-weight: 600; }
@@ -656,7 +656,7 @@ const DAYS = [
     events: [
       { t: '10:00', h: 'Chocolate con churros', p: 'Desayunamos cerca de la Plaza Mayor.', map: 'Plaza Mayor, Salamanca' },
       { t: '12:15', h: 'Free tour', p: 'Quedamos en la Plaza Mayor, punto de encuentro del tour.', tag: 'res', map: 'Plaza Mayor, Salamanca', web: WEB.plaza },
-      { t: '15:00', h: 'Comida en La Hoja 21', p: 'Tenemos mesa para 8.', tag: 'res', map: 'La Hoja 21, Salamanca', web: WEB.hoja },
+      { t: '15:00', h: 'Comida en La Hoja 21', p: 'Tenemos mesa para 7.', tag: 'res', map: 'La Hoja 21, Salamanca', web: WEB.hoja },
       { t: '16:45', h: 'Torres de la Clerecía · Scala Coeli', p: 'Subimos a las torres con la luz del atardecer; el sol se pone hacia las 17:55. El último acceso es a las 17:00: tenemos que ir directos desde la comida y con las entradas ya compradas.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', tag: 'buy', map: 'Scala Coeli, Salamanca', web: WEB.clerecia },
       { t: '19:00', h: 'Descanso en el alojamiento', p: 'Nos duchamos y nos cambiamos para la noche.' },
       { t: '22:30', h: 'Cena en Tapería Jaleo', p: 'Tenemos mesa para 10 en la calle Azafranal, a un paso de la Plaza Mayor.', tag: 'res', map: 'Tapería Jaleo, Calle Azafranal 13, Salamanca' },
@@ -1021,7 +1021,7 @@ $('#daySummary').addEventListener('click', e => {
 const GUIDE = [
   ['plan', 'Plan', 'Lo que hacemos cada día hora a hora, con reservas, rutas en coche, mapa, web oficial y el tiempo previsto.'],
   ['lugares', 'Lugares', `Los ${PLACES.length} sitios que vemos, por categoría y por día, con horarios, precios y foto.`],
-  ['cuentas', 'Cuentas', 'Abrimos Splitwise para apuntar y repartir los gastos entre los 8.'],
+  ['cuentas', 'Cuentas', 'Abrimos Splitwise para apuntar y repartir los gastos entre todos.'],
   ['lista', 'Lista', 'Nuestro equipaje y pendientes. Lo que marcamos se guarda en cada móvil.']
 ];
 $('#sectionGuide').innerHTML = GUIDE.map(([k, l, d]) => {
