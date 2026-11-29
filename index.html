@@ -163,6 +163,7 @@
   .tag { font-size: .75rem; font-weight: 600; color: var(--acc); border: 1px solid var(--acc-soft); border-radius: var(--r-s); padding: 2px 7px; white-space: nowrap; }
   .tag.pend { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
   .tag.hours { color: var(--muted); border-color: var(--line); }
+  .tag.opt { color: var(--teal); border-color: var(--teal); border-style: dashed; }
 
   /* Botón pequeño con zona táctil ampliada a 44 px */
   .mini {
@@ -498,6 +499,7 @@
       <li>Las Batuecas: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/naturaleza/parque-natural-batuecas-sierra-francia">Turismo de Castilla y León</a> · San Martín del Castañar: <a target="_blank" rel="noopener" href="https://xn--sanmartindelcastaar-c4b.es/castillo-de-la-biosfera/">web municipal</a></li>
       <li>DA2 Domus Artium: folleto municipal de horarios y precios (octubre de 2025), vía <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/domus-artium-2002-da2">Turismo de Castilla y León</a></li>
       <li>Huerto de Calixto y Melibea: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/edificios/huerto-calisto-melibea">Turismo de Castilla y León</a></li>
+      <li>Museo de la Guerra Civil (Centro Documental de la Memoria Histórica): <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/centro-documental-memoria-historica-logia-masonica">Turismo de Castilla y León</a></li>
       <li>Free tour: <a target="_blank" rel="noopener" href="https://www.freetour.com/es/salamanca/free-tour-salamanca-must-see">FREETOUR.com</a></li>
       <li>Sala Potemkim: <a target="_blank" rel="noopener" href="https://www.salir.com/potemkin-salamanca-neg-132499.html">Salir.com</a></li>
       <li>Distancias por la A-3: <a target="_blank" rel="noopener" href="https://espana.mejoresrutas.com/distancias/salamanca-cl-es/valencia-vc-es/">Mejores Rutas</a></li>
@@ -627,6 +629,7 @@ const SEE = {
 const WEB = {
   plaza:       'https://www.turismocastillayleon.com/en/heritage-culture/main-squares/major-square-salamanca',
   freetour:    'https://www.freetour.com/es/salamanca/free-tour-salamanca-must-see',
+  cdmh:        'https://www.turismocastillayleon.com/es/patrimonio-cultura/centro-documental-memoria-historica-logia-masonica',
   hoja:        'https://lahoja21.com',
   clerecia:    'https://www.torresdelaclerecia.com',
   potemkim:    'https://www.salapotemkim.com',
@@ -670,10 +673,11 @@ const DAYS = [
     id: '2026-12-06', tab: 'Dom 6', title: 'Monumentos a ritmo lento', sub: 'Domingo 6 de diciembre · día tranquilo', wx: SALAMANCA,
     events: [
       { t: '11:30', h: 'Brunch tardío', p: 'Sin despertador: café y algo contundente.' },
-      { t: '12:30', h: 'DA2 Domus Artium', p: 'Vemos arte contemporáneo en la antigua cárcel provincial. Está a unos 20 minutos a pie del centro, así que mejor hacer el brunch de camino. La Universidad, las Conchas y la catedral ya las vimos en el free tour.', hours: ['*Sáb, dom y festivos 11:00–15:00', 'Tarde 17:00–21:00'], price: 'Gratis', map: 'DA2 Domus Artium 2002, Salamanca', web: WEB.da2 },
+      { t: '12:30', h: 'DA2 Domus Artium', p: 'Por la mañana elegimos sobre la marcha entre el DA2 y el museo de la Guerra Civil: los dos son gratis y cierran a mediodía. El DA2 es arte contemporáneo en la antigua cárcel provincial, a unos 20 minutos a pie del centro.', hours: ['*Sáb, dom y festivos 11:00–15:00', 'Tarde 17:00–21:00'], price: 'Gratis', tag: 'opt', map: 'DA2 Domus Artium 2002, Salamanca', web: WEB.da2 },
+      { t: '12:30', h: 'Museo de la Guerra Civil', p: 'El Centro Documental de la Memoria Histórica, con documentos de la guerra y la recreación de una logia masónica. Cierra a las 14:00.', hours: ['*Dom y festivos 11:00–14:00', 'Lunes cerrado'], price: 'Gratis', tag: 'opt', map: 'Centro Documental de la Memoria Histórica, Calle Gibraltar 2, Salamanca', web: WEB.cdmh },
       { t: '14:00', h: 'Comida', p: 'Menú o raciones: hornazo, farinato, embutido de Guijuelo.' },
-      { t: '15:30', h: 'Casa Lis', p: 'Vemos el museo de Art Nouveau y Art Déco, con su fachada de vidrieras sobre la muralla. Desde aquí subimos en 5 minutos a la catedral.', hours: ['*5–8 dic 11:00–20:00'], price: '7 € · estudiantes 3 €', map: 'Museo Casa Lis, Salamanca', web: WEB.casalis },
-      { t: '17:00', h: 'Ieronimus · torres de la catedral', p: 'Subimos a las torres y terrazas de la catedral para ver el atardecer sobre la ciudad; el sol se pone hacia las 17:55.', hours: ['*1 mar–30 dic: todos los días 10:00–20:00 · último acceso 19:00'], price: '6 € · reducida 5 € · grupos 5 €', map: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es' },
+      { t: '15:30', h: 'Casa Lis', p: 'La tarde la elegimos sobre la marcha según cómo estemos y las colas: Casa Lis, Ieronimus o los dos. Casa Lis es el museo de Art Nouveau y Art Déco, con su fachada de vidrieras sobre la muralla, a 5 minutos de la catedral.', hours: ['*5–8 dic 11:00–20:00'], price: '7 € · estudiantes 3 €', tag: 'opt', map: 'Museo Casa Lis, Salamanca', web: WEB.casalis },
+      { t: '17:00', h: 'Ieronimus · torres de la catedral', p: 'Subimos a las torres y terrazas de la catedral. Si queremos ver el atardecer sobre la ciudad, tenemos que estar arriba antes de las 17:55.', hours: ['*1 mar–30 dic: todos los días 10:00–20:00 · último acceso 19:00'], price: '6 € · reducida 5 € · grupos 5 €', tag: 'opt', map: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es' },
       { t: '18:45', h: 'Huerto de Calixto y Melibea', p: 'Paseamos por el jardín sobre la muralla, iluminado por Navidad.', hours: ['*Iluminado 18:30–22:00 (26 nov–5 ene)'], price: 'Gratis', map: 'Huerto de Calixto y Melibea, Salamanca', web: WEB.huerto },
       { t: '19:30', h: 'Puente Romano', p: 'Bajamos al Tormes para ver las catedrales iluminadas desde el puente.', hours: ['Siempre abierto'], price: 'Gratis', map: 'Puente Romano, Salamanca', web: WEB.puente },
       { t: '21:00', h: 'Tapas y noche corta', p: 'Mañana salimos en coche a las 09:30.' }
@@ -762,6 +766,7 @@ const PLACES = [
   { cat: 'Monumentos', h: 'Puente Romano', p: 'Puente sobre el Tormes con vista a las catedrales.', hours: ['Siempre abierto'], price: 'Gratis', days: ['Dom'], q: 'Puente Romano, Salamanca', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/puentes/puente-romano-salamanca', img: 'puente' },
   { cat: 'Monumentos', h: 'Casa Lis', p: 'Museo de Art Nouveau y Art Déco.', hours: ['*5–8 dic 11:00–20:00'], price: '7 € · estudiantes 3 €', days: ['Dom'], q: 'Museo Casa Lis, Salamanca', web: 'https://www.museocasalis.org', img: 'casalis' },
   { cat: 'Monumentos', h: 'DA2 Domus Artium', p: 'Arte contemporáneo en la antigua cárcel provincial, a unos 20 minutos a pie del centro. Vamos el domingo por la mañana.', hours: ['*Sáb, dom y festivos 11:00–15:00', 'Tarde 17:00–21:00', 'Lunes cerrado'], price: 'Gratis', days: ['Dom'], q: 'DA2 Domus Artium 2002, Salamanca', web: 'http://www.domusartium2002.com/', img: 'da2' },
+  { cat: 'Monumentos', h: 'Museo de la Guerra Civil', p: 'Centro Documental de la Memoria Histórica, en la calle Gibraltar: documentos de la guerra y la recreación de una logia masónica. El domingo por la mañana es la alternativa al DA2.', hours: ['Mar–vie 11:00–18:00', 'Sáb 11:00–19:00', '*Dom y festivos 11:00–14:00', 'Lunes cerrado'], price: 'Gratis', days: ['Dom'], q: 'Centro Documental de la Memoria Histórica, Calle Gibraltar 2, Salamanca', web: WEB.cdmh, ico: 'monument' },
   { cat: 'Monumentos', h: 'Convento de San Esteban', p: 'Portada plateresca a cinco minutos de las catedrales.', hours: ['Invierno 10:00–13:15 y 16:00–17:15'], price: '4,75 € · reducida 3,75 €', days: ['Dom'], extra: true, q: 'Convento de San Esteban, Salamanca', web: 'http://www.conventosanesteban.es/', img: 'esteban' },
 
   { cat: 'Comer', h: 'La Hoja 21', p: 'Bodega restaurante en la calle San Pablo. Tenemos mesa el sábado a las 15:00.', days: ['Sáb'], q: 'La Hoja 21, Salamanca', web: 'https://lahoja21.com', img: 'sanpablo' },
@@ -898,7 +903,8 @@ const TAGS = {
   res: '<span class="tag">Reserva</span>',
   pend: '<span class="tag pend">Pendiente</span>',
   hours: '<span class="tag hours">Confirmar horario</span>',
-  buy: '<span class="tag pend">Comprar entradas online</span>'
+  buy: '<span class="tag pend">Comprar entradas online</span>',
+  opt: '<span class="tag opt">A elegir</span>'
 };
 // Horarios (una franja por línea, '*' = la que nos afecta, en negrita) y precio en la última línea
 const linesHTML = (hours, price) => {
@@ -1002,7 +1008,7 @@ $('#placeDays').addEventListener('click', e => {
 const SUMMARY = [
   'Salida a las 15:00, parada en Tarancón y tapas al llegar',
   'Free tour, La Hoja 21, Scala Coeli, cena en Jaleo y fiesta en Varillas',
-  'DA2, Casa Lis, Ieronimus al atardecer y Puente Romano',
+  'DA2 o museo de la Guerra Civil; Casa Lis o Ieronimus; Huerto y Puente Romano',
   'Mogarraz, La Alberca y Miranda del Castañar',
   'Salida a las 10:00 y comida en Tarancón'
 ];
