@@ -439,6 +439,7 @@
         <div class="row"><span>Grupo de Splitwise</span><b class="pend">Por crear</b></div>
         <div class="row"><span>Entradas de Scala Coeli (solo online)</span><b class="pend">Por comprar</b></div>
         <div class="row"><span>Avisar al free tour de que somos más de 6</span><b class="pend">Por avisar</b></div>
+        <div class="row"><span>Comida del lunes en la sierra</span><b class="pend">Por confirmar</b></div>
       </div>
     </div>
   </main>
@@ -689,12 +690,12 @@ const DAYS = [
     id: '2026-12-07', tab: 'Lun 7', title: 'Ruta por la Sierra de Francia', sub: 'Lunes 7 de diciembre · excursión en coche', wx: ALBERCA,
     alert: true,
     events: [
-      { t: '09:30', h: 'Salida hacia Mogarraz', p: 'Hacemos unos 75 km, 1 h 15 min por carreteras de sierra.', route: ['Salamanca', 'Mogarraz'] },
-      { t: '10:45', h: 'Mogarraz', p: 'Paseamos algo más de una hora por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
-      { t: '12:15', h: 'La Alberca', p: 'Está a 10 minutos en coche. Paseamos antes de comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', map: 'Plaza Mayor, La Alberca', web: WEB.alberca },
-      { t: '14:00', h: 'Comida en La Alberca', p: 'Comemos cocina serrana: patatas meneás, embutido, carne a la brasa.' },
-      { t: '16:00', h: 'Miranda del Castañar', p: 'Subimos al pueblo amurallado sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', map: 'Miranda del Castañar', web: WEB.miranda },
-      { t: '17:30', h: 'Vuelta a Salamanca', p: 'Salimos antes de que anochezca en la sierra; el sol se pone hacia las 17:55.', route: ['Miranda del Castañar', 'Salamanca'] },
+      { t: '09:30', h: 'Salida hacia La Alberca', p: 'Hacemos 1 h 15 min – 1 h 30 min por carreteras de sierra. Los tres pueblos van en línea: La Alberca, Mogarraz y Miranda, y desde Miranda volvemos.', route: ['Salamanca', 'La Alberca'] },
+      { t: '11:00', h: 'La Alberca', p: 'Paseamos por el pueblo antes de comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', map: 'Plaza Mayor, La Alberca', web: WEB.alberca },
+      { t: '13:00', h: 'Comida en La Alberca', p: 'Comemos aquí porque hay más oferta: cocina serrana, patatas meneás, embutido, carne a la brasa. Está por confirmar; si es festivo, mejor reservar para el grupo.', tag: 'pend' },
+      { t: '15:00', h: 'Mogarraz', p: 'Está a unos 10 minutos en coche. Paseamos una hora por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
+      { t: '16:15', h: 'Miranda del Castañar', p: 'A unos 20 minutos de Mogarraz. Subimos al pueblo amurallado sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', map: 'Miranda del Castañar', web: WEB.miranda },
+      { t: '17:15', h: 'Vuelta a Salamanca', p: 'Salimos con luz para los primeros tramos de sierra; el sol se pone hacia las 17:55.', route: ['Miranda del Castañar', 'Salamanca'] },
       { t: '21:00', h: 'Cena de despedida', p: 'Nuestra última noche en Salamanca.' }
     ]
   },
@@ -794,7 +795,7 @@ const CHECKLIST = [
   { g: 'Ropa', items: ['Abrigo, gorro y guantes (noches cerca de 0°)', 'Calzado cómodo para empedrado', 'Ropa para salir el sábado', 'Paraguas o chubasquero'] },
   { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo'] },
   { g: 'Varios', items: ['Cargador y batería externa', 'Efectivo para el free tour (10–20 € por persona) y los pueblos', 'Ibuprofeno y suero para el domingo'] },
-  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes', 'Avisar al free tour de que vamos en grupo (más de 6), por WhatsApp, correo o chat'] }
+  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes', 'Avisar al free tour de que vamos en grupo (más de 6), por WhatsApp, correo o chat', 'Confirmar dónde comemos el lunes (La Alberca o Mogarraz) y reservar'] }
 ];
 
 /* ------------------------------------------------------------------
@@ -1011,7 +1012,7 @@ const SUMMARY = [
   'Salida a las 15:00, parada en Tarancón y tapas al llegar',
   'Free tour, La Hoja 21, Scala Coeli, videomapping, cena en Jaleo y fiesta',
   'DA2 o museo de la Guerra Civil; Casa Lis o Ieronimus; Huerto y Puente Romano',
-  'Mogarraz, La Alberca y Miranda del Castañar',
+  'La Alberca (comida), Mogarraz y Miranda del Castañar',
   'Salida a las 10:00 y comida en Tarancón'
 ];
 $('#daySummary').innerHTML = DAYS.map((d, i) => `
