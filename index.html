@@ -435,7 +435,6 @@
       <div class="sec-title">Pendiente antes de salir</div>
       <div class="card">
         <div class="row"><span>Datos del alojamiento</span><b class="pend">Pendientes</b></div>
-        <div class="row"><span>Cena del sábado a las 22:00</span><b class="pend">Por confirmar</b></div>
         <div class="row"><span>Grupo de Splitwise</span><b class="pend">Por crear</b></div>
         <div class="row"><span>Entradas de Scala Coeli (solo online)</span><b class="pend">Por comprar</b></div>
       </div>
@@ -660,8 +659,8 @@ const DAYS = [
       { t: '15:00', h: 'Comida en La Hoja 21', p: 'Tenemos mesa para 8.', tag: 'res', map: 'La Hoja 21, Salamanca', web: WEB.hoja },
       { t: '16:45', h: 'Torres de la Clerecía · Scala Coeli', p: 'Subimos a las torres con la luz del atardecer; el sol se pone hacia las 17:55. El último acceso es a las 17:00: tenemos que ir directos desde la comida y con las entradas ya compradas.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', tag: 'buy', map: 'Scala Coeli, Salamanca', web: WEB.clerecia },
       { t: '19:00', h: 'Descanso en el alojamiento', p: 'Nos duchamos y nos cambiamos para la noche.' },
-      { t: '22:00', h: 'Cena', p: 'Nos faltan el sitio y la dirección.', tag: 'pend' },
-      { t: '00:00', h: 'Fiesta en la calle Varillas', p: 'Empezamos en La Imprenta y Paniagua y terminamos en Sala Potemkim, en la calle Consuelo.', hours: ['*Potemkim: vie y sáb 23:00–06:30'], price: 'Potemkim: según el concierto', map: 'Calle Varillas, Salamanca', web: WEB.potemkim }
+      { t: '22:30', h: 'Cena en Tapería Jaleo', p: 'Tenemos mesa para 10 en la calle Azafranal, a un paso de la Plaza Mayor.', tag: 'res', map: 'Tapería Jaleo, Calle Azafranal 13, Salamanca' },
+      { t: '00:30', h: 'Fiesta en la calle Varillas', p: 'Desde Jaleo llegamos andando en menos de 10 minutos. Empezamos en La Imprenta y Paniagua y terminamos en Sala Potemkim, en la calle Consuelo.', hours: ['*Potemkim: vie y sáb 23:00–06:30'], price: 'Potemkim: según el concierto', map: 'Calle Varillas, Salamanca', web: WEB.potemkim }
     ]
   },
   {
@@ -763,6 +762,7 @@ const PLACES = [
   { cat: 'Monumentos', h: 'Convento de San Esteban', p: 'Portada plateresca a cinco minutos de las catedrales.', hours: ['Invierno 10:00–13:15 y 16:00–17:15'], price: '4,75 € · reducida 3,75 €', days: ['Dom'], extra: true, q: 'Convento de San Esteban, Salamanca', web: 'http://www.conventosanesteban.es/', img: 'esteban' },
 
   { cat: 'Comer', h: 'La Hoja 21', p: 'Bodega restaurante en la calle San Pablo. Tenemos mesa el sábado a las 15:00.', days: ['Sáb'], q: 'La Hoja 21, Salamanca', web: 'https://lahoja21.com', img: 'sanpablo' },
+  { cat: 'Comer', h: 'Tapería Jaleo', p: 'Tapería en la calle Azafranal, junto a la Plaza Mayor. Tenemos mesa para 10 el sábado a las 22:30.', days: ['Sáb'], q: 'Tapería Jaleo, Calle Azafranal 13, Salamanca', ico: 'food' },
   { cat: 'Comer', h: 'Calle Van Dyck', p: 'Zona de tapeo con precios de barrio, para la primera noche.', days: ['Vie'], q: 'Calle Van Dyck, Salamanca', ico: 'food' },
   { cat: 'Comer', h: 'Platos para probar', p: 'Hornazo, farinato, chanfaina, patatas meneás, jamón de Guijuelo y ternera morucha.', days: ['Todos los días'], img: 'hornazo' },
 
@@ -784,7 +784,7 @@ const CHECKLIST = [
   { g: 'Ropa', items: ['Abrigo, gorro y guantes (noches cerca de 0°)', 'Calzado cómodo para empedrado', 'Ropa para salir el sábado', 'Paraguas o chubasquero'] },
   { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo'] },
   { g: 'Varios', items: ['Cargador y batería externa', 'Algo de efectivo para los pueblos', 'Ibuprofeno y suero para el domingo'] },
-  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Confirmar la cena del sábado', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes'] }
+  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes'] }
 ];
 
 /* ------------------------------------------------------------------
@@ -998,7 +998,7 @@ $('#placeDays').addEventListener('click', e => {
 ------------------------------------------------------------------- */
 const SUMMARY = [
   'Salida a las 15:00, parada en Tarancón y tapas al llegar',
-  'Free tour, La Hoja 21, Scala Coeli y fiesta en Varillas',
+  'Free tour, La Hoja 21, Scala Coeli, cena en Jaleo y fiesta en Varillas',
   'Universidad por fuera, Casa Lis, Ieronimus al atardecer y Puente Romano',
   'Mogarraz, La Alberca y Miranda del Castañar',
   'Salida a las 10:00 y comida en Tarancón'
@@ -1067,6 +1067,19 @@ renderCompare();
    CHECKLIST (se guarda en este móvil)
 ------------------------------------------------------------------- */
 let checks = store.get('sal-checks', {});
+// Al quitar «Confirmar la cena del sábado» (pendiente nº 2), las marcas de debajo suben un puesto (una sola vez)
+if (!store.get('sal-checks-v2', false)) {
+  const m = {};
+  Object.keys(checks).forEach(id => {
+    const [g, i] = id.slice(1).split('-').map(Number);
+    if (g !== 4) m[id] = checks[id];
+    else if (i === 0) m[id] = checks[id];
+    else if (i > 1) m['b4-' + (i - 1)] = checks[id];
+  });
+  checks = m;
+  store.set('sal-checks', checks);
+  store.set('sal-checks-v2', true);
+}
 let custom = store.get('sal-custom', []);
 const GROUPS = CHECKLIST.map(g => g.g);
 // Los añadidos antiguos (sin categoría) pasan a «Varios»
