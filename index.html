@@ -437,6 +437,7 @@
         <div class="row"><span>Datos del alojamiento</span><b class="pend">Pendientes</b></div>
         <div class="row"><span>Grupo de Splitwise</span><b class="pend">Por crear</b></div>
         <div class="row"><span>Entradas de Scala Coeli (solo online)</span><b class="pend">Por comprar</b></div>
+        <div class="row"><span>Avisar al free tour de que somos más de 6</span><b class="pend">Por avisar</b></div>
       </div>
     </div>
   </main>
@@ -497,6 +498,7 @@
       <li>Las Batuecas: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/naturaleza/parque-natural-batuecas-sierra-francia">Turismo de Castilla y León</a> · San Martín del Castañar: <a target="_blank" rel="noopener" href="https://xn--sanmartindelcastaar-c4b.es/castillo-de-la-biosfera/">web municipal</a></li>
       <li>DA2 Domus Artium: folleto municipal de horarios y precios (octubre de 2025), vía <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/domus-artium-2002-da2">Turismo de Castilla y León</a></li>
       <li>Huerto de Calixto y Melibea: <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/edificios/huerto-calisto-melibea">Turismo de Castilla y León</a></li>
+      <li>Free tour: <a target="_blank" rel="noopener" href="https://www.freetour.com/es/salamanca/free-tour-salamanca-must-see">FREETOUR.com</a></li>
       <li>Sala Potemkim: <a target="_blank" rel="noopener" href="https://www.salir.com/potemkin-salamanca-neg-132499.html">Salir.com</a></li>
       <li>Distancias por la A-3: <a target="_blank" rel="noopener" href="https://espana.mejoresrutas.com/distancias/salamanca-cl-es/valencia-vc-es/">Mejores Rutas</a></li>
       <li>Tiempo: <a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a></li>
@@ -624,6 +626,7 @@ const SEE = {
 /* Webs oficiales (también en Lugares) */
 const WEB = {
   plaza:       'https://www.turismocastillayleon.com/en/heritage-culture/main-squares/major-square-salamanca',
+  freetour:    'https://www.freetour.com/es/salamanca/free-tour-salamanca-must-see',
   hoja:        'https://lahoja21.com',
   clerecia:    'https://www.torresdelaclerecia.com',
   potemkim:    'https://www.salapotemkim.com',
@@ -655,7 +658,7 @@ const DAYS = [
     id: '2026-12-05', tab: 'Sáb 5', title: 'Salamanca monumental y fiesta', sub: 'Sábado 5 de diciembre', wx: SALAMANCA,
     events: [
       { t: '10:00', h: 'Chocolate con churros', p: 'Desayunamos cerca de la Plaza Mayor.', map: 'Plaza Mayor, Salamanca' },
-      { t: '12:15', h: 'Free tour', p: 'Quedamos en la Plaza Mayor, punto de encuentro del tour.', tag: 'res', map: 'Plaza Mayor, Salamanca', web: WEB.plaza },
+      { t: '12:15', h: 'Free tour Salamanca Indispensable', p: 'Quedamos entre la Catedral y la iglesia de San Sebastián (Plaza de Anaya), no en la Plaza Mayor. Buscamos la sombrilla o el pañuelo naranja del guía y llegamos 5 o 10 minutos antes.', see: ['La Catedral', 'Las Escuelas Mayores y su fachada con la rana', 'Las Escuelas Menores', 'La Clerecía', 'La Casa de las Conchas', 'La Plaza Mayor'], hours: ['*12:15–14:00 · dura 1 h 45 min', 'Se hace llueva o nieve'], price: 'Gratis: al final damos la propina que queramos', tag: 'res', map: 'Plaza de Anaya, Salamanca', web: WEB.freetour },
       { t: '15:00', h: 'Comida en La Hoja 21', p: 'Tenemos mesa para 7.', tag: 'res', map: 'La Hoja 21, Salamanca', web: WEB.hoja },
       { t: '16:45', h: 'Torres de la Clerecía · Scala Coeli', p: 'Subimos a las torres con la luz del atardecer; el sol se pone hacia las 17:55. El último acceso es a las 17:00: tenemos que ir directos desde la comida y con las entradas ya compradas.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', tag: 'buy', map: 'Scala Coeli, Salamanca', web: WEB.clerecia },
       { t: '19:00', h: 'Descanso en el alojamiento', p: 'Nos duchamos y nos cambiamos para la noche.' },
@@ -749,7 +752,7 @@ const CREDITS = [
 const PLACES = [
   // hours: una línea por franja; '*' delante = la que nos afecta según el plan (sale en negrita)
   // days: días del plan en que vamos; extra: true = opcional si sobra tiempo
-  { cat: 'Monumentos', h: 'Plaza Mayor', p: 'Plaza barroca del siglo XVIII. Aquí quedamos para el free tour.', hours: ['Siempre abierta'], price: 'Gratis', days: ['Sáb'], q: 'Plaza Mayor, Salamanca', web: 'https://www.turismocastillayleon.com/en/heritage-culture/main-squares/major-square-salamanca', img: 'plaza' },
+  { cat: 'Monumentos', h: 'Plaza Mayor', p: 'Plaza barroca del siglo XVIII. El free tour del sábado pasa por aquí.', hours: ['Siempre abierta'], price: 'Gratis', days: ['Sáb'], q: 'Plaza Mayor, Salamanca', web: 'https://www.turismocastillayleon.com/en/heritage-culture/main-squares/major-square-salamanca', img: 'plaza' },
   { cat: 'Monumentos', h: 'Universidad · Escuelas Mayores', p: 'Fachada plateresca con la rana escondida. Pasamos el domingo a mediodía: la fachada la vemos gratis desde la calle y por dentro se paga.', hours: ['Lun–sáb 10:00–19:00', '*Dom y festivos 10:00–14:00'], price: '10 € · estudiantes 5 €', days: ['Dom'], q: 'Universidad de Salamanca Escuelas Mayores', web: 'https://escuelasmayores.usal.es/', img: 'universidad' },
   { cat: 'Monumentos', h: 'Catedral Nueva y Vieja', p: 'Dos catedrales unidas, con el astronauta de la Puerta de Ramos.', hours: ['*Todos los días 10:00–18:00', 'Último acceso 17:15'], price: '10 € · estudiantes 9 €', days: ['Dom'], q: 'Catedral Nueva de Salamanca', web: 'https://catedralsalamanca.org/visita-cultural/', img: 'catedral' },
   { cat: 'Monumentos', h: 'Ieronimus · torres de la catedral', p: 'Recorrido por las torres y terrazas de la catedral. Subimos el domingo a ver el atardecer.', hours: ['Todos los días 10:00–20:00 · último acceso 19:00', '*Dom 17:00–19:00 gratis'], price: '6 € · reducida 5 €', days: ['Dom'], q: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es', img: 'ieronimus' },
@@ -784,7 +787,7 @@ const CHECKLIST = [
   { g: 'Ropa', items: ['Abrigo, gorro y guantes (noches cerca de 0°)', 'Calzado cómodo para empedrado', 'Ropa para salir el sábado', 'Paraguas o chubasquero'] },
   { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo'] },
   { g: 'Varios', items: ['Cargador y batería externa', 'Algo de efectivo para los pueblos', 'Ibuprofeno y suero para el domingo'] },
-  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes'] }
+  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes', 'Avisar al free tour de que vamos en grupo (más de 6), por WhatsApp, correo o chat'] }
 ];
 
 /* ------------------------------------------------------------------
