@@ -314,6 +314,18 @@
   .nav button svg, .nav a svg { width: 22px; height: 22px; }
   .nav button.on { color: var(--acc); }
 
+  /* ---------- Deslizar a los lados: entrada corta desde el lado y aviso de primer uso ---------- */
+  @keyframes in-from-right { from { opacity: .35; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes in-from-left  { from { opacity: .35; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  .slide-next { animation: in-from-right .22s ease-out; }
+  .slide-prev { animation: in-from-left .22s ease-out; }
+  .swipe-hint {
+    position: fixed; left: 50%; bottom: calc(72px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 15;
+    max-width: calc(100% - 32px); padding: 9px 16px; border-radius: var(--r-pill);
+    background: var(--ink); color: var(--bg); font-size: .82rem; font-weight: 600; text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .18); pointer-events: none; transition: opacity .4s;
+  }
+
   /* ---------- Inicio ---------- */
   /* Bloques separados por una franja y títulos en la serif de la portada */
   #v-inicio .section { padding: 26px 20px 14px; }
@@ -380,6 +392,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
     .mini:active, .btn:active, .ibtn:active, .theme-btn:active { transform: none; }
+    .slide-next, .slide-prev { animation: none; }
   }
 </style>
 </head>
@@ -865,6 +878,8 @@ $('#nav').innerHTML = VIEWS.map(([k, l, ext]) => ext
 
 function showView(name) {
   if (!VIEWS.some(v => v[0] === name && !v[2])) name = 'inicio';
+  // Una animación de deslizar a medias no debe repetirse al volver a esa vista
+  document.querySelectorAll('.slide-next, .slide-prev').forEach(el => el.classList.remove('slide-next', 'slide-prev'));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
   document.querySelectorAll('#nav button').forEach(b => {
     const on = b.dataset.view === name;
@@ -874,6 +889,7 @@ function showView(name) {
   document.body.classList.toggle('compact', name !== 'inicio');
   store.set('sal-view', name);
   window.scrollTo(0, 0);
+  if (name === 'plan') showSwipeHint();
 }
 $('#nav').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -1318,6 +1334,81 @@ $('#themeMenu').addEventListener('keydown', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeThemeMenu(true); });
 document.addEventListener('click', e => { if (!e.target.closest('#theme')) closeThemeMenu(false); });
+
+/* ------------------------------------------------------------------
+   DESLIZAR A LOS LADOS (móvil)
+   En el Plan cambia de día; al pasar del primer o del último día, y en el resto de vistas, cambia de sección
+   (Inicio ↔ Plan ↔ Lugares ↔ Lista; Cuentas no, porque abre Splitwise).
+------------------------------------------------------------------- */
+const SWIPE_VIEWS = VIEWS.filter(v => !v[2]).map(v => v[0]);
+const currentView = () => (document.querySelector('.view.on') || { id: 'v-inicio' }).id.slice(2);
+
+function slideIn(el, dir) {
+  if (!el) return;
+  el.classList.remove('slide-next', 'slide-prev');
+  void el.offsetWidth; // reinicia la animación
+  el.classList.add(dir > 0 ? 'slide-next' : 'slide-prev');
+}
+document.addEventListener('animationend', e => e.target.classList.remove('slide-next', 'slide-prev'));
+
+function swipeTo(dir) {
+  const v = currentView();
+  if (v === 'plan') {
+    const n = currentDay + dir;
+    if (n >= 0 && n < DAYS.length) {
+      currentDay = n;
+      store.set('sal-day', n);
+      renderDay(n);
+      window.scrollTo(0, 0);
+      // La pestaña del día queda a la vista en la barra de días
+      const bar = $('#dayTabs'), tab = bar.querySelector('.tab.on');
+      if (tab) bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2 });
+      slideIn($('#dayAlert'), dir);
+      slideIn($('#dayBody'), dir);
+      return;
+    }
+  }
+  const k = SWIPE_VIEWS.indexOf(v) + dir;
+  if (k < 0 || k >= SWIPE_VIEWS.length) return;
+  showView(SWIPE_VIEWS[k]);
+  slideIn($('#v-' + SWIPE_VIEWS[k]), dir);
+}
+
+// Solo cuenta un gesto claramente horizontal, de al menos ~1/4 de pantalla y rápido. Se ignora si empieza
+// en el borde (gesto de «atrás» del sistema), en una barra que ya se desliza de lado, en la barra inferior,
+// en el selector de tema o en un campo de texto, y mientras el menú de tema está abierto.
+let swipeStart = null;
+document.addEventListener('touchstart', e => {
+  swipeStart = null;
+  if (e.touches.length !== 1 || !$('#themeMenu').hidden) return;
+  const t = e.touches[0];
+  if (t.clientX < 24 || t.clientX > window.innerWidth - 24) return;
+  if (e.target.closest('.tabs, .nav, .theme, input, select, textarea')) return;
+  swipeStart = { x: t.clientX, y: t.clientY, at: Date.now() };
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  const s = swipeStart;
+  swipeStart = null;
+  if (!s) return;
+  const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+  if (Math.abs(dx) < Math.max(80, window.innerWidth * .25)) return;
+  if (Math.abs(dx) < Math.abs(dy) * 1.8 || Date.now() - s.at > 800) return;
+  if (String(window.getSelection ? getSelection() : '').length) return;
+  swipeTo(dx < 0 ? 1 : -1);
+}, { passive: true });
+document.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+
+// Aviso de primer uso, una sola vez y solo en pantallas táctiles
+function showSwipeHint() {
+  if (store.get('sal-swipe-hint', false) || !window.matchMedia('(pointer: coarse)').matches) return;
+  store.set('sal-swipe-hint', true);
+  const h = document.createElement('div');
+  h.className = 'swipe-hint';
+  h.setAttribute('role', 'status');
+  h.textContent = 'Desliza a los lados para cambiar de día y de sección';
+  document.body.appendChild(h);
+  setTimeout(() => { h.style.opacity = '0'; setTimeout(() => h.remove(), 450); }, 3500);
+}
 
 /* ------------------------------------------------------------------
    ARRANQUE
