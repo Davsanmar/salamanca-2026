@@ -330,6 +330,8 @@
   .wxt td { text-align: right; padding: 8px 0; border-top: 1px solid var(--line); }
   .wxt td.sal { color: var(--teal); font-weight: 600; }
   .wxt td.diff { color: var(--warn); font-weight: 600; }
+  .wxt td { white-space: nowrap; }
+  .wxt .ico { margin-right: 4px; font-weight: 400; }
   .tips { list-style: none; margin-top: 6px; }
   .tips li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
   .tips .ico { width: 40px; height: 40px; border-radius: var(--r); background: var(--soft); color: var(--acc); display: grid; place-items: center; }
@@ -437,9 +439,7 @@
       <div class="card">
         <div class="row"><span>Datos del alojamiento</span><b class="pend">Pendientes</b></div>
         <div class="row"><span>Grupo de Splitwise</span><b class="pend">Por crear</b></div>
-        <div class="row"><span>Entradas de Scala Coeli (solo online)</span><b class="pend">Por comprar</b></div>
-        <div class="row"><span>Avisar al free tour de que somos más de 6</span><b class="pend">Por avisar</b></div>
-        <div class="row"><span>Comida del lunes en la sierra</span><b class="pend">Por confirmar</b></div>
+        <div class="row"><span>Hora de dejar el alojamiento el martes</span><b class="pend">Por confirmar</b></div>
       </div>
     </div>
   </main>
@@ -664,7 +664,7 @@ const DAYS = [
       { t: '10:00', h: 'Chocolate con churros', p: 'Desayunamos cerca de la Plaza Mayor.', map: 'Plaza Mayor, Salamanca' },
       { t: '12:15', h: 'Free tour Salamanca Indispensable', p: 'Quedamos entre la Catedral y la iglesia de San Sebastián (Plaza de Anaya). Buscamos la sombrilla o el pañuelo naranja del guía y llegamos 5 o 10 minutos antes.', see: ['La Catedral', 'Las Escuelas Mayores y su fachada con la rana', 'Las Escuelas Menores', 'La Clerecía', 'La Casa de las Conchas', 'La Plaza Mayor'], hours: ['*12:15–14:00 · dura 1 h 45 min', 'Se hace llueva o nieve'], price: '«Gratis»: hay que llevar efectivo para pagar la visita (10–20 € por persona)', tag: 'res', map: 'Plaza de Anaya, Salamanca', web: WEB.freetour },
       { t: '15:00', h: 'Comida en La Hoja 21', p: 'Tenemos mesa para 7.', tag: 'res', map: 'La Hoja 21, Salamanca', web: WEB.hoja },
-      { t: '16:45', h: 'Torres de la Clerecía · Scala Coeli', p: 'Subimos a las torres con la luz del atardecer; el sol se pone hacia las 17:55. El último acceso es a las 17:00: tenemos que ir directos desde la comida y con las entradas ya compradas.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', tag: 'buy', map: 'Scala Coeli, Salamanca', web: WEB.clerecia },
+      { t: '16:45', h: 'Torres de la Clerecía · Scala Coeli', p: 'Subimos a las torres con la luz del atardecer; el sol se pone hacia las 17:55. Ya tenemos las entradas. El último acceso es a las 17:00: tenemos que ir directos desde la comida.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', tag: 'paid', map: 'Scala Coeli, Salamanca', web: WEB.clerecia },
       { t: '18:00', h: 'Descanso en el alojamiento', p: 'Al bajar de Scala Coeli, cada uno a su casa con calma: ducha y cambio para la noche.' },
       { t: '20:30', h: 'Videomapping «La rana que detuvo la Navidad»', p: 'Quedamos a las 20:30 en la Plaza Mayor para coger sitio; el pase empieza a las 21:00 y dura unos 10 minutos. Después nos quedamos por la zona.', hours: ['Pases a las 18:30 y 19:30', '*21:00: tercer pase en puentes y fines de semana señalados'], price: 'Gratis', map: 'Plaza Mayor, Salamanca' },
       { t: '21:40', h: '«Un cielo de estrellas» en la Casa de las Conchas', p: 'Las conchas de la fachada se iluminan al ritmo de villancicos. Se apaga a las 22:00, así que vamos un poco antes. De aquí a Jaleo hay unos 10 minutos andando.', hours: ['*Iluminación 18:30–22:00'], price: 'Gratis', map: 'Casa de las Conchas, Salamanca' },
@@ -692,7 +692,7 @@ const DAYS = [
     events: [
       { t: '09:30', h: 'Salida hacia La Alberca', p: 'Hacemos 1 h 15 min – 1 h 30 min por carreteras de sierra. Los tres pueblos van en línea: La Alberca, Mogarraz y Miranda, y desde Miranda volvemos.', route: ['Salamanca', 'La Alberca'] },
       { t: '11:00', h: 'La Alberca', p: 'Paseamos por el pueblo antes de comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', map: 'Plaza Mayor, La Alberca', web: WEB.alberca },
-      { t: '13:00', h: 'Comida en La Alberca', p: 'Comemos aquí porque hay más oferta: cocina serrana, patatas meneás, embutido, carne a la brasa. Está por confirmar; si es festivo, mejor reservar para el grupo.', tag: 'pend' },
+      { t: '13:00', h: 'Comida en el Restaurante El Encuentro', p: 'Tenemos mesa reservada a las 13:00 en La Alberca (Travesía Tablado, 8).', tag: 'res', map: 'Restaurante El Encuentro, Travesía Tablado 8, La Alberca' },
       { t: '15:00', h: 'Mogarraz', p: 'Está a unos 10 minutos en coche. Paseamos una hora por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
       { t: '16:15', h: 'Miranda del Castañar', p: 'A unos 20 minutos de Mogarraz. Subimos al pueblo amurallado sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', map: 'Miranda del Castañar', web: WEB.miranda },
       { t: '17:15', h: 'Vuelta a Salamanca', p: 'Salimos con luz para los primeros tramos de sierra; el sol se pone hacia las 17:55.', route: ['Miranda del Castañar', 'Salamanca'] },
@@ -795,7 +795,7 @@ const CHECKLIST = [
   { g: 'Ropa', items: ['Abrigo, gorro y guantes (noches cerca de 0°)', 'Calzado cómodo para empedrado', 'Ropa para salir el sábado', 'Paraguas o chubasquero'] },
   { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo'] },
   { g: 'Varios', items: ['Cargador y batería externa', 'Efectivo para el free tour (10–20 € por persona) y los pueblos', 'Ibuprofeno y suero para el domingo'] },
-  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Comprar online las entradas de Scala Coeli (sábado, último acceso 17:00)', 'Confirmar la hora de salida del alojamiento el martes', 'Avisar al free tour de que vamos en grupo (más de 6), por WhatsApp, correo o chat', 'Confirmar dónde comemos el lunes (La Alberca o Mogarraz) y reservar'] }
+  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Confirmar la hora de salida del alojamiento el martes'] }
 ];
 
 /* ------------------------------------------------------------------
@@ -907,6 +907,7 @@ const TAGS = {
   pend: '<span class="tag pend">Pendiente</span>',
   hours: '<span class="tag hours">Confirmar horario</span>',
   buy: '<span class="tag pend">Comprar entradas online</span>',
+  paid: '<span class="tag">Entradas compradas</span>',
   opt: '<span class="tag opt">A elegir</span>'
 };
 // Horarios (una franja por línea, '*' = la que nos afecta, en negrita) y precio en la última línea
@@ -1059,12 +1060,14 @@ const WX_SNAPSHOT = {
 function renderCompare() {
   const live = WX.Valencia && WX.Salamanca; // en directo o la última guardada
   const get = (city, id) => live
-    ? (WX[city][id] ? [WX[city][id].max, WX[city][id].min] : null)
+    ? (WX[city][id] ? [WX[city][id].max, WX[city][id].min, WX[city][id].ico] : null)
     : WX_SNAPSHOT[city][id];
+  // Icono del tiempo (solo con previsión en directo o guardada; los datos fijos no lo tienen)
+  const cell = t => `${t[2] ? `<span class="ico" aria-hidden="true">${t[2]}</span>` : ''}${t[0]}° / ${t[1]}°`;
   const rows = DAYS.map(d => {
     const v = get('Valencia', d.id), s = get('Salamanca', d.id);
     if (!v || !s) return '';
-    return `<tr><td>${d.tab}</td><td>${v[0]}° / ${v[1]}°</td><td class="sal">${s[0]}° / ${s[1]}°</td><td class="diff">${s[0] - v[0]}°</td></tr>`;
+    return `<tr><td>${d.tab}</td><td>${cell(v)}</td><td class="sal">${cell(s)}</td><td class="diff">${s[0] - v[0]}°</td></tr>`;
   }).join('');
   $('#wxCompare').innerHTML = `<tr><th>Día</th><th>Valencia</th><th>Salamanca</th><th>Máx.</th></tr>${rows}`;
   const when = wxTime ? new Date(wxTime).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
@@ -1091,6 +1094,18 @@ if (!store.get('sal-checks-v2', false)) {
   checks = m;
   store.set('sal-checks', checks);
   store.set('sal-checks-v2', true);
+}
+// Al quitar Scala Coeli, free tour y comida del lunes de «Pendiente», la hora de salida (nº 3) pasa a ser la nº 2
+if (!store.get('sal-checks-v3', false)) {
+  const m = {};
+  Object.keys(checks).forEach(id => {
+    const [g, i] = id.slice(1).split('-').map(Number);
+    if (g !== 4 || i < 2) m[id] = checks[id];
+    else if (i === 3) m['b4-2'] = checks[id];
+  });
+  checks = m;
+  store.set('sal-checks', checks);
+  store.set('sal-checks-v3', true);
 }
 let custom = store.get('sal-custom', []);
 const GROUPS = CHECKLIST.map(g => g.g);
