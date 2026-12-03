@@ -314,11 +314,10 @@
   .nav button svg, .nav a svg { width: 22px; height: 22px; }
   .nav button.on { color: var(--acc); }
 
-  /* ---------- Deslizar a los lados: entrada corta desde el lado y aviso de primer uso ---------- */
-  @keyframes in-from-right { from { opacity: .35; transform: translateX(28px); } to { opacity: 1; transform: none; } }
-  @keyframes in-from-left  { from { opacity: .35; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
-  .slide-next { animation: in-from-right .22s ease-out; }
-  .slide-prev { animation: in-from-left .22s ease-out; }
+  /* ---------- Deslizar a los lados: el contenido sigue al dedo (ver DESLIZAR en el script) ---------- */
+  /* El navegador solo gestiona el scroll vertical y el zoom; el gesto lateral lo lleva la página.
+     Las barras que se deslizan de lado (.tabs) son su propio contenedor de scroll y siguen funcionando. */
+  .view { touch-action: pan-y pinch-zoom; }
   .swipe-hint {
     position: fixed; left: 50%; bottom: calc(72px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 15;
     max-width: calc(100% - 32px); padding: 9px 16px; border-radius: var(--r-pill);
@@ -391,9 +390,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
-    .mini:active, .btn:active, .ibtn:active, .theme-btn:active { transform: none; }
-    .slide-next, .slide-prev { animation: none; }
-  }
+    .mini:active, .btn:active, .ibtn:active, .theme-btn:active { transform: none; }  }
 </style>
 </head>
 <body>
@@ -878,8 +875,6 @@ $('#nav').innerHTML = VIEWS.map(([k, l, ext]) => ext
 
 function showView(name) {
   if (!VIEWS.some(v => v[0] === name && !v[2])) name = 'inicio';
-  // Una animación de deslizar a medias no debe repetirse al volver a esa vista
-  document.querySelectorAll('.slide-next, .slide-prev').forEach(el => el.classList.remove('slide-next', 'slide-prev'));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
   document.querySelectorAll('#nav button').forEach(b => {
     const on = b.dataset.view === name;
@@ -1343,15 +1338,18 @@ document.addEventListener('click', e => { if (!e.target.closest('#theme')) close
 const SWIPE_VIEWS = VIEWS.filter(v => !v[2]).map(v => v[0]);
 const currentView = () => (document.querySelector('.view.on') || { id: 'v-inicio' }).id.slice(2);
 
-function slideIn(el, dir) {
-  if (!el) return;
-  el.classList.remove('slide-next', 'slide-prev');
-  void el.offsetWidth; // reinicia la animación
-  el.classList.add(dir > 0 ? 'slide-next' : 'slide-prev');
-}
-document.addEventListener('animationend', e => e.target.classList.remove('slide-next', 'slide-prev'));
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE_OUT = 'cubic-bezier(.2, .8, .2, 1)';
 
-function swipeTo(dir) {
+// ¿Hay algo hacia ese lado? (dir 1 = siguiente, -1 = anterior)
+function hasNext(dir) {
+  const v = currentView();
+  if (v === 'plan' && currentDay + dir >= 0 && currentDay + dir < DAYS.length) return true;
+  const k = SWIPE_VIEWS.indexOf(v) + dir;
+  return k >= 0 && k < SWIPE_VIEWS.length;
+}
+// Cambia de día o de sección, sin animación
+function goTo(dir) {
   const v = currentView();
   if (v === 'plan') {
     const n = currentDay + dir;
@@ -1363,40 +1361,92 @@ function swipeTo(dir) {
       // La pestaña del día queda a la vista en la barra de días
       const bar = $('#dayTabs'), tab = bar.querySelector('.tab.on');
       if (tab) bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2 });
-      slideIn($('#dayAlert'), dir);
-      slideIn($('#dayBody'), dir);
       return;
     }
   }
   const k = SWIPE_VIEWS.indexOf(v) + dir;
-  if (k < 0 || k >= SWIPE_VIEWS.length) return;
-  showView(SWIPE_VIEWS[k]);
-  slideIn($('#v-' + SWIPE_VIEWS[k]), dir);
+  if (k >= 0 && k < SWIPE_VIEWS.length) showView(SWIPE_VIEWS[k]);
 }
 
-// Solo cuenta un gesto claramente horizontal, de al menos ~1/4 de pantalla y rápido. Se ignora si empieza
-// en el borde (gesto de «atrás» del sistema), en una barra que ya se desliza de lado, en la barra inferior,
-// en el selector de tema o en un campo de texto, y mientras el menú de tema está abierto.
-let swipeStart = null;
+// Lo que se mueve con el dedo: el contenido de la vista, sin las barras fijas de arriba
+const movingParts = () => [...document.querySelectorAll('.view.on > *')].filter(el => !el.matches('.tabs, .filters, .list-sticky'));
+function place(els, x, transition) {
+  const w = window.innerWidth;
+  els.forEach(el => {
+    el.style.transition = transition || 'none';
+    el.style.transform = x ? `translate3d(${x}px, 0, 0)` : '';
+    el.style.opacity = x ? String(1 - Math.min(Math.abs(x) / w, 1) * .5) : '';
+  });
+}
+const clearParts = els => els.forEach(el => { el.style.transition = el.style.transform = el.style.opacity = ''; });
+
+let swipe = null, swipeBusy = false;
+// Empieza el gesto. Se ignora si empieza en el borde (gesto de «atrás» del sistema), en una barra que ya se
+// desliza de lado, en la barra inferior, en el selector de tema o en un campo de texto, o con el menú de tema abierto.
 document.addEventListener('touchstart', e => {
-  swipeStart = null;
-  if (e.touches.length !== 1 || !$('#themeMenu').hidden) return;
+  swipe = null;
+  if (swipeBusy || e.touches.length !== 1 || !$('#themeMenu').hidden) return;
   const t = e.touches[0];
-  if (t.clientX < 24 || t.clientX > window.innerWidth - 24) return;
+  if (t.clientX < 20 || t.clientX > window.innerWidth - 20) return;
   if (e.target.closest('.tabs, .nav, .theme, input, select, textarea')) return;
-  swipeStart = { x: t.clientX, y: t.clientY, at: Date.now() };
+  swipe = { x0: t.clientX, y0: t.clientY, dx: 0, horizontal: null, parts: null, samples: [[t.clientX, e.timeStamp]] };
 }, { passive: true });
-document.addEventListener('touchend', e => {
-  const s = swipeStart;
-  swipeStart = null;
-  if (!s) return;
-  const t = e.changedTouches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
-  if (Math.abs(dx) < Math.max(80, window.innerWidth * .25)) return;
-  if (Math.abs(dx) < Math.abs(dy) * 1.8 || Date.now() - s.at > 800) return;
-  if (String(window.getSelection ? getSelection() : '').length) return;
-  swipeTo(dx < 0 ? 1 : -1);
+
+// Durante el gesto: se decide en los primeros píxeles si es horizontal; si lo es, el contenido sigue al dedo
+document.addEventListener('touchmove', e => {
+  const s = swipe;
+  if (!s || e.touches.length !== 1) return;
+  const t = e.touches[0], dx = t.clientX - s.x0, dy = t.clientY - s.y0;
+  if (s.horizontal === null) {
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    s.horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
+    if (!s.horizontal) { swipe = null; return; }
+    s.parts = movingParts();
+  }
+  s.dx = dx;
+  s.samples.push([t.clientX, e.timeStamp]);
+  if (s.samples.length > 6) s.samples.shift();
+  if (reduceMotion()) return;
+  // Sin nada hacia ese lado, resistencia: se mueve poco
+  const x = hasNext(dx < 0 ? 1 : -1) ? dx : Math.sign(dx) * Math.min(Math.abs(dx) * .25, 60);
+  place(s.parts, x);
 }, { passive: true });
-document.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+
+// Al soltar: cambia si se pasó de ~50 px o si fue un gesto corto y rápido; si no, vuelve a su sitio
+function endSwipe(e) {
+  const s = swipe;
+  swipe = null;
+  if (!s || !s.horizontal) return;
+  const dir = s.dx < 0 ? 1 : -1;
+  const [xa, ta] = s.samples[0], [xb, tb] = s.samples[s.samples.length - 1];
+  const speed = tb > ta ? (xb - xa) / (tb - ta) : 0; // px/ms
+  const fast = Math.abs(speed) > .35 && Math.sign(speed) === Math.sign(s.dx) && Math.abs(s.dx) > 30;
+  const commit = e.type === 'touchend' && hasNext(dir) && (Math.abs(s.dx) > 50 || fast);
+
+  if (!commit) {
+    if (reduceMotion()) return;
+    place(s.parts, 0, `transform .28s ${EASE_OUT}, opacity .28s`);
+    setTimeout(() => clearParts(s.parts), 300);
+    return;
+  }
+  if (reduceMotion()) { goTo(dir); return; }
+
+  // Sale hacia el lado del gesto y entra lo nuevo por el contrario
+  swipeBusy = true;
+  const w = window.innerWidth;
+  place(s.parts, -dir * w * .6, 'transform .14s ease-in, opacity .14s ease-in');
+  setTimeout(() => {
+    clearParts(s.parts);
+    goTo(dir);
+    const parts = movingParts();
+    place(parts, dir * w * .3);
+    parts.forEach(el => void el.offsetWidth);
+    place(parts, 0, `transform .3s ${EASE_OUT}, opacity .22s ease-out`);
+    setTimeout(() => { clearParts(parts); swipeBusy = false; }, 320);
+  }, 140);
+}
+document.addEventListener('touchend', endSwipe, { passive: true });
+document.addEventListener('touchcancel', endSwipe, { passive: true });
 
 // Aviso de primer uso, una sola vez y solo en pantallas táctiles
 function showSwipeHint() {
