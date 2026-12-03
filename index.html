@@ -648,13 +648,16 @@ const TOWN = {
   miranda: {
     name: 'Miranda del Castañar', time: '1 h',
     park: '40.48423,-5.99630',
-    walk: ['40.48423,-5.99630', '40.48438,-5.99880', '40.48460,-5.99939', '40.48486,-6.00143', '40.48531,-6.00218'],
+    // Sigue la ruta «Paseo de Ronda en Miranda»: una vuelta por dentro de la muralla que termina junto al inicio
+    walk: ['40.48423,-5.99630', '40.48469,-5.99955', '40.48543,-6.00008', '40.48534,-6.00216', '40.48435,-5.99981'],
+    links: [['https://www.google.com/maps/d/viewer?mid=1fU2L1ceZoCy3mj4cyzbvxu2QjrhzeoQ&ll=40.485002,-6.000546&z=18', 'Ruta «Paseo de Ronda» con la explicación de cada parada (mapa)']],
     steps: [
-      'Aparcamos a la entrada, en la calle Corta, fuera de la muralla. Al lado está la oficina de turismo (horario sin confirmar)',
-      'Plaza de toros cuadrada, junto a la torre del homenaje del castillo, que vemos por fuera',
-      'Entramos al recinto por la puerta de San Ginés; desde el mirador de al lado se ve el valle',
-      'Calles estrechas y empedradas, con aleros que casi se tocan, escudos y dinteles, hasta la antigua Cárcel Real y la iglesia',
-      'Salimos por la puerta de Nuestra Señora de la Cuesta para ver el valle del río Francia y volvemos al coche por la calle principal'
+      'Aparcamos a la entrada, en la calle Corta, fuera de la muralla. Andamos hasta la plaza de toros cuadrada, junto a la torre del homenaje del castillo, que vemos por fuera',
+      'Oficina de turismo (horario sin confirmar), donde empieza el Paseo de Ronda: el recorrido que hacía la guardia nocturna por la villa',
+      'Cruzamos la puerta de San Ginés y seguimos la muralla por dentro, con pasadizos medievales, hasta la Puerta de la Villa y su mirador',
+      'Seguimos la muralla entre casas apoyadas en ella hasta la puerta de Nuestra Señora de la Cuesta, con vistas al valle del río Francia',
+      'Iglesia de San Ginés y Santiago y sus soportales; calles estrechas con aleros que casi se tocan, escudos y dinteles',
+      'Calle Hospital hasta el mirador sobre la muralla, cerca de donde empezamos, y volvemos al coche'
     ]
   }
 };
@@ -678,7 +681,7 @@ const WEB = {
   mogarraz:    'http://mogarraz.es',
   alberca:     'https://laalberca.com/',
   encuentro:   'https://caferestauranteelencuentro.es/',
-  miranda:     'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar'
+  miranda:     'https://www.xn--mirandadelcastaar-txb.es/'
 };
 
 const SALAMANCA = { lat: 40.9701, lon: -5.6635, name: 'Salamanca' };
@@ -823,7 +826,7 @@ const PLACES = [
 
   { cat: 'Pueblos', h: 'Mogarraz', p: 'Pueblo serrano con los retratos de sus vecinos en las fachadas.', town: TOWN.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], web: 'http://mogarraz.es', img: 'mogarraz' },
   { cat: 'Pueblos', h: 'La Alberca', p: 'Conjunto histórico serrano. Aquí comemos, en El Encuentro.', town: TOWN.alberca, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], web: WEB.alberca, img: 'alberca' },
-  { cat: 'Pueblos', h: 'Miranda del Castañar', p: 'Pueblo amurallado con castillo sobre el valle del Francia.', town: TOWN.miranda, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar', img: 'miranda' },
+  { cat: 'Pueblos', h: 'Miranda del Castañar', p: 'Pueblo amurallado con castillo sobre el valle del Francia.', town: TOWN.miranda, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], web: WEB.miranda, img: 'miranda' },
   { cat: 'Pueblos', h: 'Valle de Las Batuecas', p: 'Plan B si nos sobra tiempo: mirador y paseo corto desde La Alberca.', hours: ['Valle siempre abierto','*Casa del Parque cerrada los lunes'], price: 'Gratis', days: ['Lun'], extra: true, q: 'Las Batuecas', web: 'https://www.turismocastillayleon.com/es/naturaleza/parque-natural-batuecas-sierra-francia', img: 'batuecas' },
   { cat: 'Pueblos', h: 'San Martín del Castañar', p: 'Castillo con el cementerio del pueblo dentro de sus muros.', hours: ['Castillo jue–dom 11:00–14:00 y 17:00–20:00', '*Lunes cerrado: solo lo vemos por fuera'], price: 'Gratis', days: ['Lun'], extra: true, q: 'San Martín del Castañar', web: 'https://xn--sanmartindelcastaar-c4b.es/castillo-de-la-biosfera/', img: 'sanmartin' }
 ];
