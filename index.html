@@ -230,6 +230,11 @@
   .see ul { list-style: none; }
   .see li { position: relative; padding: 2px 0 2px 14px; line-height: 1.4; }
   .see li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--acc-soft); }
+  /* Recorrido a pie: pasos numerados */
+  .see ol { list-style: none; counter-reset: paso; }
+  .see ol li { counter-increment: paso; padding: 3px 0 3px 24px; }
+  .see ol li::before { content: counter(paso); left: 0; top: 4px; width: 17px; height: 17px; display: grid; place-items: center;
+    font-size: .68rem; font-weight: 700; line-height: 1; color: var(--acc); background: var(--soft); border: 1px solid var(--line); }
   .day { font-size: .72rem; font-weight: 600; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-s); padding: 2px 7px; white-space: nowrap; }
   .day.extra { color: var(--muted); border-style: dashed; }
   .place:last-child { border-bottom: 0; }
@@ -502,6 +507,7 @@
       <li>Museo de la Guerra Civil (Centro Documental de la Memoria Histórica): <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/patrimonio-cultura/centro-documental-memoria-historica-logia-masonica">Turismo de Castilla y León</a></li>
       <li>Free tour: <a target="_blank" rel="noopener" href="https://www.freetour.com/es/salamanca/free-tour-salamanca-must-see">FREETOUR.com</a></li>
       <li>Sala Potemkim: <a target="_blank" rel="noopener" href="https://www.salir.com/potemkin-salamanca-neg-132499.html">Salir.com</a></li>
+      <li>Aparcamientos y recorridos de los pueblos: <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/">OpenStreetMap</a>, <a target="_blank" rel="noopener" href="https://lospueblosmasbonitosdeespana.org/">Los Pueblos Más Bonitos de España</a> y <a target="_blank" rel="noopener" href="https://www.turismocastillayleon.com/es/servicios/oficinas-turismo/oficina-turismo-sierra-francia-mogarraz">Turismo de Castilla y León</a> · Festivo del 7 de diciembre: <a target="_blank" rel="noopener" href="https://www.diariodeleon.es/leon/250529/2049544/castilla-leon-consejo-calendario-laboral-2026-pasa-lunes-2-noviembre-santos-7-diciembre-constitucion.html">calendario laboral de Castilla y León</a></li>
       <li>Distancias por la A-3: <a target="_blank" rel="noopener" href="https://espana.mejoresrutas.com/distancias/salamanca-cl-es/valencia-vc-es/">Mejores Rutas</a></li>
       <li>Tiempo: <a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a></li>
     </ul>
@@ -530,6 +536,8 @@ const ICON = {
   chev:      svg('<path d="m9 6 6 6-6 6"/>'),
   web:       svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.4 3.5 8.5s-1.1 6-3.5 8.5M12 3.5C9.6 6 8.5 8.9 8.5 12s1.1 6 3.5 8.5"/>'),
   close:     svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+  parking:   svg('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16.5v-9h3a2.5 2.5 0 0 1 0 5h-3"/>'),
+  walk:      svg('<circle cx="13" cy="4.5" r="1.8"/><path d="M12.5 8 11 14l-2 7M11 14l3 3v4M12.2 9.5 9 12M12.2 9.5l3.3 2.5"/>'),
   food:      svg('<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-1.7 1-2.5 3-2.5 6s1 4 2.5 4v8"/>'),
   drink:     svg('<path d="M6 4h12l-6 8z"/><path d="M12 12v8M8.5 20h7"/>'),
   monument:  svg('<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M3 10l9-6 9 6z"/>'),
@@ -604,26 +612,50 @@ const SPLITWISE_URL = 'https://www.splitwise.com/applinks/groups';
 const MAP = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const ROUTE = (a, b) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(b) + '&travelmode=driving';
 
-/* Qué ver en los pueblos (plan del lunes y Lugares) */
-const SEE = {
-  mogarraz: [
-    'Los retratos de los vecinos pintados en las fachadas por Florencio Maíllo',
-    'La iglesia de Nuestra Señora de las Nieves, con el campanario separado del templo',
-    'Las calles de casas serranas con entramado de madera y balcones'
-  ],
-  alberca: [
-    'La Plaza Mayor porticada, con su cruz de piedra en el centro',
-    'La iglesia de la Asunción y su púlpito de granito policromado',
-    'El marrano de San Antón, el cerdo que pasea suelto por el pueblo hasta enero',
-    'Tiendas de embutido, miel y dulces serranos'
-  ],
-  miranda: [
-    'La entrada por las puertas de la muralla',
-    'El castillo de los condes de Miranda (por fuera) y la plaza de toros cuadrada a su lado',
-    'La calle principal, estrecha y empedrada, con aleros que casi se tocan',
-    'Las vistas sobre el valle del río Francia desde la muralla'
-  ]
+/* Pueblos del lunes (plan y Lugares): aparcamiento, recorrido a pie y paradas.
+   Coordenadas de OpenStreetMap. La ruta a pie de Google Maps admite como mucho 3 paradas intermedias en el móvil. */
+const TOWN = {
+  alberca: {
+    name: 'La Alberca', time: '1 h 30 min',
+    park: '40.49087,-6.11233',
+    walk: ['40.49087,-6.11233', '40.49000,-6.11357', '40.48881,-6.11032', '40.48832,-6.11018', '40.48934,-6.11026'],
+    steps: [
+      'Aparcamos a la entrada del pueblo, junto a la carretera (es de pago). Si está lleno, hay otro aparcamiento un poco más arriba, por la misma carretera',
+      'Ermita del Humilladero, donde empiezan las calles del casco',
+      'Calles empedradas con casas de entramado de madera y balcones hasta la Plaza Mayor porticada, con su cruz de piedra. Aquí está la oficina de turismo',
+      'Iglesia de la Asunción y su púlpito de granito policromado',
+      'Tiendas de embutido, miel y dulces serranos. Puede que nos crucemos con el marrano de San Antón, el cerdo que pasea suelto por el pueblo',
+      'A las 13:00, comida en El Encuentro, a un paso de la Plaza Mayor'
+    ]
+  },
+  mogarraz: {
+    name: 'Mogarraz', time: '45 min',
+    park: '40.49290,-6.04898',
+    walk: ['40.49290,-6.04898', '40.49282,-6.05034', '40.49237,-6.05237', '40.49197,-6.05285', '40.49173,-6.05281'],
+    steps: [
+      'Aparcamos a la entrada, junto a la carretera. Es pequeño y suele llenarse: si no hay sitio, dejamos el coche en la carretera de entrada, pasadas Las Cruces, a unos 10 minutos andando',
+      'Ermita del Humilladero y su crucero, ya llenos de retratos',
+      'Calle Miguel Ángel Maíllo: cada vecino está pintado en la fachada de la casa donde vivía (hay más de 800 retratos, de Florencio Maíllo)',
+      'Iglesia de Nuestra Señora de las Nieves, con el campanario separado y retratos en la torre',
+      'Plaza Mayor, con balcones de piedra, el museo de las Artesanías y la oficina de turismo'
+    ]
+  },
+  miranda: {
+    name: 'Miranda del Castañar', time: '1 h',
+    park: '40.48423,-5.99630',
+    walk: ['40.48423,-5.99630', '40.48438,-5.99880', '40.48460,-5.99939', '40.48486,-6.00143', '40.48531,-6.00218'],
+    steps: [
+      'Aparcamos a la entrada, en la calle Corta, fuera de la muralla. Al lado está la oficina de turismo (horario sin confirmar)',
+      'Plaza de toros cuadrada, junto a la torre del homenaje del castillo, que vemos por fuera',
+      'Entramos al recinto por la puerta de San Ginés; desde el mirador de al lado se ve el valle',
+      'Calles estrechas y empedradas, con aleros que casi se tocan, escudos y dinteles, hasta la antigua Cárcel Real y la iglesia',
+      'Salimos por la puerta de Nuestra Señora de la Cuesta para ver el valle del río Francia y volvemos al coche por la calle principal'
+    ]
+  }
 };
+const DRIVE_TO = ll => 'https://www.google.com/maps/dir/?api=1&destination=' + ll + '&travelmode=driving';
+const WALK = pts => 'https://www.google.com/maps/dir/?api=1&origin=' + pts[0] + '&destination=' + pts[pts.length - 1] +
+  '&waypoints=' + encodeURIComponent(pts.slice(1, -1).join('|')) + '&travelmode=walking';
 
 /* Webs oficiales (también en Lugares) */
 const WEB = {
@@ -691,10 +723,10 @@ const DAYS = [
     alert: true,
     events: [
       { t: '09:30', h: 'Salida hacia La Alberca', p: 'Hacemos 1 h 15 min – 1 h 30 min por carreteras de sierra. Los tres pueblos van en línea: La Alberca, Mogarraz y Miranda, y desde Miranda volvemos.', route: ['Salamanca', 'La Alberca'] },
-      { t: '11:00', h: 'La Alberca', p: 'Paseamos por el pueblo antes de comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', map: 'Plaza Mayor, La Alberca', web: WEB.alberca },
+      { t: '11:00', h: 'La Alberca', p: 'Paseamos por el pueblo y comemos aquí: dejamos el coche al llegar y no lo movemos hasta la tarde.', town: TOWN.alberca, hours: ['Siempre abierto'], price: 'Gratis', web: WEB.alberca },
       { t: '13:00', h: 'Comida en el Restaurante El Encuentro', p: 'Tenemos mesa reservada a las 13:00 en La Alberca (Travesía Tablado, 8).', tag: 'res', map: 'Restaurante El Encuentro, Travesía Tablado 8, La Alberca', web: WEB.encuentro },
-      { t: '15:00', h: 'Mogarraz', p: 'Está a unos 10 minutos en coche. Paseamos unos 45 minutos por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
-      { t: '16:15', h: 'Miranda del Castañar', p: 'A unos 20 minutos de Mogarraz. Subimos al pueblo amurallado sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', map: 'Miranda del Castañar', web: WEB.miranda },
+      { t: '15:00', h: 'Mogarraz', p: 'Está a unos 10 minutos en coche. Paseamos unos 45 minutos por el pueblo.', town: TOWN.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', web: WEB.mogarraz },
+      { t: '16:15', h: 'Miranda del Castañar', p: 'A unos 20 minutos de Mogarraz. Subimos al pueblo amurallado sobre el valle del Francia.', town: TOWN.miranda, hours: ['Siempre abierto'], price: 'Gratis', web: WEB.miranda },
       { t: '17:15', h: 'Vuelta a Salamanca', p: 'Salimos con luz para los primeros tramos de sierra; el sol se pone hacia las 17:55.', route: ['Miranda del Castañar', 'Salamanca'] },
       { t: '21:00', h: 'Cena de despedida', p: 'Nuestra última noche en Salamanca.' }
     ]
@@ -784,9 +816,9 @@ const PLACES = [
   { cat: 'Salir', h: 'Sala Potemkim', p: 'Sala de conciertos y discoteca en la calle Consuelo.', hours: ['Jue 23:00–05:30', '*Vie y sáb 23:00–06:30'], price: 'Según el concierto', days: ['Sáb'], q: 'Sala Potemkim, Calle Consuelo, Salamanca', web: 'https://www.salapotemkim.com', ico: 'drink' },
   { cat: 'Salir', h: 'Calle Prior', p: 'Calle de bares junto a la Plaza Mayor, por si queremos cambiar de zona.', days: ['Sáb'], extra: true, q: 'Calle Prior, Salamanca', img: 'prior' },
 
-  { cat: 'Pueblos', h: 'Mogarraz', p: 'Pueblo serrano con los retratos de sus vecinos en las fachadas.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'Mogarraz, Salamanca', web: 'http://mogarraz.es', img: 'mogarraz' },
-  { cat: 'Pueblos', h: 'La Alberca', p: 'Conjunto histórico serrano. Aquí comemos, en El Encuentro.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'La Alberca, Salamanca', web: 'http://www.laalberca.com', img: 'alberca' },
-  { cat: 'Pueblos', h: 'Miranda del Castañar', p: 'Pueblo amurallado con castillo sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'Miranda del Castañar', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar', img: 'miranda' },
+  { cat: 'Pueblos', h: 'Mogarraz', p: 'Pueblo serrano con los retratos de sus vecinos en las fachadas.', town: TOWN.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], web: 'http://mogarraz.es', img: 'mogarraz' },
+  { cat: 'Pueblos', h: 'La Alberca', p: 'Conjunto histórico serrano. Aquí comemos, en El Encuentro.', town: TOWN.alberca, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], web: 'http://www.laalberca.com', img: 'alberca' },
+  { cat: 'Pueblos', h: 'Miranda del Castañar', p: 'Pueblo amurallado con castillo sobre el valle del Francia.', town: TOWN.miranda, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar', img: 'miranda' },
   { cat: 'Pueblos', h: 'Valle de Las Batuecas', p: 'Plan B si nos sobra tiempo: mirador y paseo corto desde La Alberca.', hours: ['Valle siempre abierto','*Casa del Parque cerrada los lunes'], price: 'Gratis', days: ['Lun'], extra: true, q: 'Las Batuecas', web: 'https://www.turismocastillayleon.com/es/naturaleza/parque-natural-batuecas-sierra-francia', img: 'batuecas' },
   { cat: 'Pueblos', h: 'San Martín del Castañar', p: 'Castillo con el cementerio del pueblo dentro de sus muros.', hours: ['Castillo jue–dom 11:00–14:00 y 17:00–20:00', '*Lunes cerrado: solo lo vemos por fuera'], price: 'Gratis', days: ['Lun'], extra: true, q: 'San Martín del Castañar', web: 'https://xn--sanmartindelcastaar-c4b.es/castillo-de-la-biosfera/', img: 'sanmartin' }
 ];
@@ -794,7 +826,7 @@ const PLACES = [
 const CHECKLIST = [
   { g: 'Documentación', items: ['DNI', 'Carné de conducir', 'Papeles y seguro de los coches', 'Tarjeta sanitaria'] },
   { g: 'Ropa', items: ['Abrigo, gorro y guantes (noches cerca de 0°)', 'Calzado cómodo para empedrado', 'Ropa para salir el sábado', 'Paraguas o chubasquero'] },
-  { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo'] },
+  { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo', 'Descargar en Google Maps el mapa sin conexión de la Sierra de Francia (en la sierra falla la cobertura)'] },
   { g: 'Varios', items: ['Cargador y batería externa', 'Efectivo para el free tour (10–20 € por persona) y los pueblos', 'Ibuprofeno y suero para el domingo'] },
   { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Confirmar la hora de salida del alojamiento el martes'] }
 ];
@@ -919,6 +951,10 @@ const linesHTML = (hours, price) => {
 };
 // Puntos de interés («Qué vemos»)
 const seeHTML = see => see ? `<div class="see"><b>Qué vemos</b><ul>${see.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : '';
+// Pueblos: recorrido a pie numerado y botones de aparcamiento y ruta a pie
+const townHTML = t => t ? `<div class="see"><b>Recorrido a pie · ${t.time}</b><ol>${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : '';
+const townIcons = t => t ? iconBtn(DRIVE_TO(t.park), 'parking', `Cómo llegar al aparcamiento de ${t.name}`)
+                         + iconBtn(WALK(t.walk), 'walk', `Recorrido a pie por ${t.name} en el mapa`) : '';
 
 function renderDay(i) {
   const d = DAYS[i];
@@ -928,17 +964,19 @@ function renderDay(i) {
   });
 
   $('#dayAlert').innerHTML = d.alert
-    ? `<div class="alert"><b>Carreteras de sierra en diciembre</b>Podemos encontrar hielo o nieve, sobre todo a primera hora. Miramos el estado antes de salir en <a target="_blank" rel="noopener" href="https://infocar.dgt.es/etraffic/">Infocar DGT</a> y llevamos cadenas o fundas.</div>`
+    ? `<div class="alert"><b>Carreteras de sierra en diciembre</b>Podemos encontrar hielo o nieve, sobre todo a primera hora. Miramos el estado antes de salir en <a target="_blank" rel="noopener" href="https://infocar.dgt.es/etraffic/">Infocar DGT</a> y llevamos cadenas o fundas.</div>
+       <div class="alert"><b>El lunes es festivo en Castilla y León</b>Se traslada el día de la Constitución, así que en los pueblos habrá ambiente de fin de semana y los aparcamientos se llenarán pronto. En cada pueblo indicamos dónde aparcar y una alternativa si está lleno.</div>`
     : '';
 
   const evs = d.events.map(ev => {
     const icons = (ev.route ? iconBtn(ROUTE(ev.route[0], ev.route[1]), 'route', `Ruta en coche: ${ev.route[0]} → ${ev.route[1]}`) : '')
+                + townIcons(ev.town)
                 + (ev.map ? iconBtn(MAP(ev.map), 'lugares', 'Ver ' + ev.h + ' en el mapa') : '')
                 + (ev.web ? iconBtn(ev.web, 'web', 'Web oficial de ' + ev.h) : '');
     const meta = ev.tag ? TAGS[ev.tag] : '';
     return `<div class="ev ${ev.tag === 'res' ? 'res' : ''}">
       <time>${ev.t}</time>
-      <div><h4>${esc(ev.h)}</h4><p>${esc(ev.p)}</p>${seeHTML(ev.see)}${linesHTML(ev.hours, ev.price)}<div class="meta">${meta}</div></div>
+      <div><h4>${esc(ev.h)}</h4><p>${esc(ev.p)}</p>${seeHTML(ev.see)}${townHTML(ev.town)}${linesHTML(ev.hours, ev.price)}<div class="meta">${meta}</div></div>
       <div class="ev-actions">${icons}</div>
     </div>`;
   }).join('');
@@ -970,13 +1008,14 @@ function renderPlaces() {
     const thumb = p.img
       ? `<div class="thumb ${cls(p.cat)}" data-ico="${FALLBACK[p.cat]}"><img src="${IMG[p.img]}" alt="${esc(p.h)}" loading="lazy"></div>`
       : `<div class="thumb ${cls(p.cat)}">${ICON[p.ico]}</div>`;
-    const icons = (p.q ? iconBtn(MAP(p.q), 'lugares', 'Ver ' + p.h + ' en el mapa') : '')
+    const icons = townIcons(p.town)
+                + (p.q ? iconBtn(MAP(p.q), 'lugares', 'Ver ' + p.h + ' en el mapa') : '')
                 + (p.web ? iconBtn(p.web, 'web', 'Web oficial de ' + p.h) : '');
     const days = p.days.map(d => `<span class="day">${esc(d)}</span>`).join('') + (p.extra ? '<span class="day extra">Extra</span>' : '');
     return `<div class="place">
       ${thumb}
       <div>
-        <h4>${esc(p.h)}</h4><p>${esc(p.p)}</p>${seeHTML(p.see)}${linesHTML(p.hours, p.price)}
+        <h4>${esc(p.h)}</h4><p>${esc(p.p)}</p>${seeHTML(p.see)}${townHTML(p.town)}${linesHTML(p.hours, p.price)}
         <div class="meta"><span class="cat ${cls(p.cat)}">${esc(p.cat)}</span>${days}</div>
       </div>
       <div class="ev-actions">${icons}</div>
