@@ -230,7 +230,7 @@
   .see ul { list-style: none; }
   .see li { position: relative; padding: 2px 0 2px 14px; line-height: 1.4; }
   .see li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--acc-soft); }
-  .town-plan { display: inline-block; margin-top: 6px; padding: 4px 0; font-weight: 600; color: var(--acc); text-underline-offset: 3px; }
+  .town-plan { display: block; width: fit-content; margin-top: 6px; padding: 4px 0; font-weight: 600; color: var(--acc); text-underline-offset: 3px; }
   /* Recorrido a pie: pasos numerados */
   .see ol { list-style: none; counter-reset: paso; }
   .see ol li { counter-increment: paso; padding: 3px 0 3px 24px; }
@@ -619,7 +619,7 @@ const TOWN = {
   alberca: {
     name: 'La Alberca', time: '1 h 30 min',
     park: '40.49263,-6.11197',
-    plan: 'https://laalberca.com/wp-content/uploads/2026/04/callejero-alberca-web-2026-.pdf',
+    links: [['https://laalberca.com/wp-content/uploads/2026/04/callejero-alberca-web-2026-.pdf', 'Plano del pueblo con los puntos de interés (PDF)']],
     walk: ['40.49263,-6.11197', '40.49000,-6.11357', '40.48881,-6.11032', '40.48832,-6.11018', '40.48934,-6.11026'],
     steps: [
       'Aparcamos en el parking municipal gratuito de la carretera de Salamanca, a la entrada del pueblo, y bajamos andando unos 5 minutos. Si está lleno, un poco más abajo por la misma carretera hay otro, de pago',
@@ -632,14 +632,17 @@ const TOWN = {
   },
   mogarraz: {
     name: 'Mogarraz', time: '45 min',
-    park: '40.49290,-6.04898',
-    walk: ['40.49290,-6.04898', '40.49282,-6.05034', '40.49237,-6.05237', '40.49197,-6.05285', '40.49173,-6.05281'],
+    park: '40.49342,-6.05210',
+    // Sigue el orden de la ruta «Destino Mogarraz» del ayuntamiento: Plaza Mayor → Humilladero
+    walk: ['40.49342,-6.05210', '40.49180,-6.05274', '40.49203,-6.05370', '40.49236,-6.05235', '40.49280,-6.05057'],
+    links: [['https://www.google.com/maps/d/viewer?mid=1IrAAz4INeDgEQaP5nWVi2XPRuF_t-h4&ll=40.492255,-6.051982&z=18', 'Ruta «Destino Mogarraz» con la historia de cada parada (mapa)']],
     steps: [
-      'Aparcamos a la entrada, junto a la carretera. Es pequeño y suele llenarse: si no hay sitio, dejamos el coche en la carretera de entrada, pasadas Las Cruces, a unos 10 minutos andando',
-      'Ermita del Humilladero y su crucero, ya llenos de retratos',
-      'Calle Miguel Ángel Maíllo: cada vecino está pintado en la fachada de la casa donde vivía (hay más de 800 retratos, de Florencio Maíllo)',
-      'Iglesia de Nuestra Señora de las Nieves, con el campanario separado y retratos en la torre',
-      'Plaza Mayor, con balcones de piedra, el museo de las Artesanías y la oficina de turismo'
+      'Aparcamos en el aparcamiento de la parte alta del pueblo y bajamos unos 3 minutos hasta la Plaza Mayor. Si está lleno, hay otro en la calle Carretera, a la entrada, junto al final del recorrido',
+      'Plaza Mayor, con balcones de piedra, el museo de las Artesanías y la oficina de turismo. Aquí empieza la ruta «Destino Mogarraz»',
+      'Esquina de la Torre: la iglesia de Nuestra Señora de las Nieves, con el campanario separado y los retratos de los vecinos que ya no vivían en el pueblo',
+      'Plaza del Solano, la cara de la mora, un dintel con un barril de vino y la Fuente de Arriba',
+      'Fuente la Pila, el Centro de Interpretación del Bordado Serrano, La Plazuela y la fuente Cabo la Aldea',
+      'Calle Miguel Ángel Maíllo hasta la ermita y fuente del Humilladero y la Casa de la Inquisición. Cada vecino está pintado en la fachada de la casa donde vivía: hay más de 800 retratos, de Florencio Maíllo'
     ]
   },
   miranda: {
@@ -954,8 +957,8 @@ const linesHTML = (hours, price) => {
 // Puntos de interés («Qué vemos»)
 const seeHTML = see => see ? `<div class="see"><b>Qué vemos</b><ul>${see.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : '';
 // Pueblos: recorrido a pie numerado y botones de aparcamiento y ruta a pie
-const townHTML = t => t ? `<div class="see"><b>Recorrido a pie · ${t.time}</b><ol>${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${t.plan
-  ? `<a class="town-plan" target="_blank" rel="noopener" href="${t.plan}">Plano del pueblo con los puntos de interés (PDF)</a>` : ''}</div>` : '';
+const townHTML = t => t ? `<div class="see"><b>Recorrido a pie · ${t.time}</b><ol>${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${(t.links || []).map(([href, label]) =>
+  `<a class="town-plan" target="_blank" rel="noopener" href="${href}">${esc(label)}</a>`).join('')}</div>` : '';
 const townIcons = t => t ? iconBtn(DRIVE_TO(t.park), 'parking', `Cómo llegar al aparcamiento de ${t.name}`)
                          + iconBtn(WALK(t.walk), 'walk', `Recorrido a pie por ${t.name} en el mapa`) : '';
 
