@@ -419,13 +419,13 @@
     <div class="section">
       <div class="sec-title">Qué ropa llevar</div>
       <ul class="tips">
-        <li data-ico="thermo"><b>Ropa de invierno de verdad, no la de Valencia</b>En Salamanca tendremos entre 4 y 11 grados menos que en Valencia por el día y unos 8 o 9 menos por la noche. El domingo apenas pasaremos de 5 °C.</li>
-        <li data-ico="coat"><b>Abrigo, gorro, guantes y bufanda</b>Las mínimas van de 3 °C a bajo cero: el lunes amanecemos a 0 °C y el martes a −1 °C, y en la Sierra de Francia tendremos aún más frío.</li>
+        <li data-ico="thermo"><b>Ropa de invierno de verdad, no la de Valencia</b>En Salamanca tendremos entre 5 y 12 grados menos que en Valencia por el día y entre 6 y 9 menos por la noche. Las máximas rondan los 6 °C el viernes y el sábado, y en la ciudad no pasaremos de 9 °C ningún día.</li>
+        <li data-ico="coat"><b>Abrigo, gorro, guantes y bufanda</b>Las mínimas rondan los 0 °C todas las noches. En la Sierra de Francia hará algo menos frío que en Salamanca, unos 10 °C a mediodía, pero por la mañana estará igual de fresco.</li>
         <li data-ico="layers"><b>Capas para entrar y salir</b>Fuera hace frío, pero en museos, bares y restaurantes estaremos con calefacción: mejor jersey y camiseta que un solo forro grueso.</li>
-        <li data-ico="drink"><b>Abrigo también para la fiesta del sábado</b>Cuando salgamos hacia la calle Varillas habrá unos 3 °C, y menos a la vuelta. Mejor llevamos un abrigo que podamos dejar en el ropero.</li>
+        <li data-ico="drink"><b>Abrigo también para la fiesta del sábado</b>Cuando salgamos hacia la calle Varillas habrá unos 2 °C, y menos a la vuelta. Mejor llevamos un abrigo que podamos dejar en el ropero.</li>
         <li data-ico="boot"><b>Calzado con buena suela</b>Vamos a pisar el empedrado del centro, húmedo por la niebla de casi todas las mañanas, y el lunes temprano podemos encontrar hielo en la sierra.</li>
-        <li data-ico="umbrella"><b>Paraguas, solo por si acaso</b>La probabilidad de lluvia no pasa del 12 % ningún día. Lo que vamos a tener es niebla, sobre todo por la mañana.</li>
-        <li data-ico="snow"><b>Para el coche: rasqueta para el hielo</b>Con mínimas de 0 °C o menos, el lunes y el martes podemos encontrarnos los parabrisas helados.</li>
+        <li data-ico="umbrella"><b>Paraguas, solo por si acaso</b>La previsión no da lluvia ningún día. Lo que vamos a tener es niebla, sobre todo por la mañana.</li>
+        <li data-ico="snow"><b>Para el coche: rasqueta para el hielo</b>Con mínimas alrededor de 0 °C, el lunes y el martes por la mañana podemos encontrarnos los parabrisas helados.</li>
       </ul>
     </div>
 
@@ -438,7 +438,6 @@
       <div class="sec-title">Pendiente antes de salir</div>
       <div class="card">
         <div class="row"><span>Datos del alojamiento</span><b class="pend">Pendientes</b></div>
-        <div class="row"><span>Grupo de Splitwise</span><b class="pend">Por crear</b></div>
         <div class="row"><span>Hora de dejar el alojamiento el martes</span><b class="pend">Por confirmar</b></div>
       </div>
     </div>
@@ -598,8 +597,8 @@ themeMQ.addEventListener ? themeMQ.addEventListener('change', () => { if (themeP
    DATOS DEL VIAJE (edita aquí)
 ------------------------------------------------------------------- */
 // Las rutas /applinks/ y /join/ de Splitwise abren la app si está instalada (enlaces universales en iOS,
-// App Links en Android); si no, siguen a la web. Sustituir por el enlace de invitación del grupo
-// (splitwise.com/join/…), que abre la app directamente en el grupo.
+// App Links en Android); si no, siguen a la web. El enlace de invitación del grupo no se pone aquí
+// porque la web es pública: se comparte por el grupo de WhatsApp.
 const SPLITWISE_URL = 'https://www.splitwise.com/applinks/groups';
 
 const MAP = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -694,7 +693,7 @@ const DAYS = [
       { t: '09:30', h: 'Salida hacia La Alberca', p: 'Hacemos 1 h 15 min – 1 h 30 min por carreteras de sierra. Los tres pueblos van en línea: La Alberca, Mogarraz y Miranda, y desde Miranda volvemos.', route: ['Salamanca', 'La Alberca'] },
       { t: '11:00', h: 'La Alberca', p: 'Paseamos por el pueblo antes de comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', map: 'Plaza Mayor, La Alberca', web: WEB.alberca },
       { t: '13:00', h: 'Comida en el Restaurante El Encuentro', p: 'Tenemos mesa reservada a las 13:00 en La Alberca (Travesía Tablado, 8).', tag: 'res', map: 'Restaurante El Encuentro, Travesía Tablado 8, La Alberca', web: WEB.encuentro },
-      { t: '15:00', h: 'Mogarraz', p: 'Está a unos 10 minutos en coche. Paseamos una hora por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
+      { t: '15:00', h: 'Mogarraz', p: 'Está a unos 10 minutos en coche. Paseamos unos 45 minutos por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
       { t: '16:15', h: 'Miranda del Castañar', p: 'A unos 20 minutos de Mogarraz. Subimos al pueblo amurallado sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', map: 'Miranda del Castañar', web: WEB.miranda },
       { t: '17:15', h: 'Vuelta a Salamanca', p: 'Salimos con luz para los primeros tramos de sierra; el sol se pone hacia las 17:55.', route: ['Miranda del Castañar', 'Salamanca'] },
       { t: '21:00', h: 'Cena de despedida', p: 'Nuestra última noche en Salamanca.' }
@@ -706,7 +705,7 @@ const DAYS = [
       { t: '09:00', h: 'Desayuno y salida del alojamiento', p: 'Nos falta confirmar a qué hora tenemos que dejar el alojamiento.', tag: 'pend' },
       { t: '10:00', h: 'Salida hacia Valencia', p: 'Tenemos unas 5 h 30 min de coche más 1 h para comer.', route: ['Salamanca', 'Valencia'] },
       { t: '13:00', h: 'Comida en Tarancón (A-3)', p: 'Llevamos unas 3 h y nos quedan unas 2 h 30 min, con Madrid ya atrás. Salimos sobre las 14:00.', map: 'Tarancón, Cuenca' },
-      { t: '16:30', h: 'Llegada a Valencia', p: 'Llegamos antes de las 17:00, con media hora de margen.' }
+      { t: '16:30', h: 'Llegada a Valencia', p: 'Llegamos hacia las 16:30.' }
     ]
   }
 ];
@@ -762,14 +761,14 @@ const PLACES = [
   // days: días del plan en que vamos; extra: true = opcional si sobra tiempo
   { cat: 'Monumentos', h: 'Plaza Mayor', p: 'Plaza barroca del siglo XVIII. El free tour del sábado pasa por aquí y por la noche volvemos para el videomapping navideño «La rana que detuvo la Navidad» (10 minutos, gratis).', hours: ['Siempre abierta', 'Videomapping 18:30 y 19:30', '*Videomapping 21:00 en puentes'], price: 'Gratis', days: ['Sáb'], q: 'Plaza Mayor, Salamanca', web: 'https://www.turismocastillayleon.com/en/heritage-culture/main-squares/major-square-salamanca', img: 'plaza' },
   { cat: 'Monumentos', h: 'Universidad · Escuelas Mayores', p: 'Fachada plateresca con la rana escondida. La vemos por fuera en el free tour del sábado; por dentro se paga.', hours: ['*Lun–sáb 10:00–19:00', 'Dom y festivos 10:00–14:00'], price: '10 € · estudiantes 5 €', days: ['Sáb'], q: 'Universidad de Salamanca Escuelas Mayores', web: 'https://escuelasmayores.usal.es/', img: 'universidad' },
-  { cat: 'Monumentos', h: 'Catedral Nueva y Vieja', p: 'Dos catedrales unidas, con el astronauta de la Puerta de Ramos. El free tour sale de aquí y el domingo subimos a sus torres con Ieronimus.', hours: ['*Todos los días 10:00–18:00', 'Último acceso 17:15'], price: '10 € · estudiantes 9 €', days: ['Sáb', 'Dom'], q: 'Catedral Nueva de Salamanca', web: 'https://catedralsalamanca.org/visita-cultural/', img: 'catedral' },
-  { cat: 'Monumentos', h: 'Ieronimus · torres de la catedral', p: 'Recorrido por las torres y terrazas de la catedral. Subimos el domingo a ver el atardecer. Los viernes y sábados hay visitas guiadas nocturnas (10 €, con reserva en su web).', hours: ['*1 mar–30 dic: todos los días 10:00–20:00 · último acceso 19:00'], price: '6 € · reducida 5 € · grupos 5 €', days: ['Dom'], q: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es', img: 'ieronimus' },
+  { cat: 'Monumentos', h: 'Catedral Nueva y Vieja', p: 'Dos catedrales unidas, con el astronauta de la Puerta de Ramos. El free tour sale de aquí y el domingo por la tarde podemos subir a sus torres con Ieronimus.', hours: ['Todos los días 10:00–18:00', 'Último acceso 17:15'], price: '10 € · estudiantes 9 €', days: ['Sáb', 'Dom'], q: 'Catedral Nueva de Salamanca', web: 'https://catedralsalamanca.org/visita-cultural/', img: 'catedral' },
+  { cat: 'Monumentos', h: 'Ieronimus · torres de la catedral', p: 'Recorrido por las torres y terrazas de la catedral. Es una de las opciones del domingo por la tarde, con Casa Lis: si subimos antes de las 17:55, vemos el atardecer. Los viernes y sábados hay visitas guiadas nocturnas (10 €, con reserva en su web).', hours: ['*1 mar–30 dic: todos los días 10:00–20:00 · último acceso 19:00'], price: '6 € · reducida 5 € · grupos 5 €', days: ['Dom'], q: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es', img: 'ieronimus' },
   { cat: 'Monumentos', h: 'Clerecía · Scala Coeli', p: 'Subida a las torres con vista sobre las catedrales.', hours: ['Invierno 10:00–18:00', '*Último acceso 17:00'], price: '3,75 € · entradas solo online', days: ['Sáb'], q: 'Scala Coeli, Salamanca', web: 'https://www.torresdelaclerecia.com', img: 'clerecia' },
-  { cat: 'Monumentos', h: 'Casa de las Conchas', p: 'Fachada de conchas y patio gótico. Es biblioteca pública y el free tour pasa por aquí. En Navidad, «Un cielo de estrellas» ilumina las conchas al ritmo de villancicos.', hours: ['*Sáb 9:00–14:00 y 16:00–19:00', 'Dom 10:00–14:00 y 16:00–19:00', '*Iluminación navideña 18:30–22:00'], price: 'Gratis', days: ['Sáb'], q: 'Casa de las Conchas, Salamanca', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/palacios/casa-conchas', img: 'conchas' },
+  { cat: 'Monumentos', h: 'Casa de las Conchas', p: 'Fachada de conchas y patio gótico. Es biblioteca pública y el free tour pasa por aquí. En Navidad, «Un cielo de estrellas» ilumina las conchas al ritmo de villancicos.', hours: ['Sáb 9:00–14:00 y 16:00–19:00', 'Dom 10:00–14:00 y 16:00–19:00', '*Iluminación navideña 18:30–22:00'], price: 'Gratis', days: ['Sáb'], q: 'Casa de las Conchas, Salamanca', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/palacios/casa-conchas', img: 'conchas' },
   { cat: 'Monumentos', h: 'Huerto de Calixto y Melibea', p: 'Jardín sobre la muralla junto a la Catedral Vieja, iluminado por Navidad.', hours: ['*18:30–22:00 del 26 nov al 5 ene'], price: 'Gratis', days: ['Dom'], q: 'Huerto de Calixto y Melibea', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/edificios/huerto-calisto-melibea', img: 'huerto' },
   { cat: 'Monumentos', h: 'Puente Romano', p: 'Puente sobre el Tormes con vista a las catedrales.', hours: ['Siempre abierto'], price: 'Gratis', days: ['Dom'], q: 'Puente Romano, Salamanca', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/puentes/puente-romano-salamanca', img: 'puente' },
   { cat: 'Monumentos', h: 'Casa Lis', p: 'Museo de Art Nouveau y Art Déco.', hours: ['*5–8 dic 11:00–20:00'], price: '7 € · estudiantes 3 €', days: ['Dom'], q: 'Museo Casa Lis, Salamanca', web: 'https://www.museocasalis.org', img: 'casalis' },
-  { cat: 'Monumentos', h: 'DA2 Domus Artium', p: 'Arte contemporáneo en la antigua cárcel provincial, a unos 20 minutos a pie del centro. Vamos el domingo por la mañana.', hours: ['*Sáb, dom y festivos 11:00–15:00', 'Tarde 17:00–21:00', 'Lunes cerrado'], price: 'Gratis', days: ['Dom'], q: 'DA2 Domus Artium 2002, Salamanca', web: 'http://www.domusartium2002.com/', img: 'da2' },
+  { cat: 'Monumentos', h: 'DA2 Domus Artium', p: 'Arte contemporáneo en la antigua cárcel provincial, a unos 20 minutos a pie del centro. Es una de las dos opciones del domingo por la mañana, con el museo de la Guerra Civil.', hours: ['*Sáb, dom y festivos 11:00–15:00', 'Tarde 17:00–21:00', 'Lunes cerrado'], price: 'Gratis', days: ['Dom'], q: 'DA2 Domus Artium 2002, Salamanca', web: 'http://www.domusartium2002.com/', img: 'da2' },
   { cat: 'Monumentos', h: 'Museo de la Guerra Civil', p: 'Centro Documental de la Memoria Histórica, en la calle Gibraltar: documentos de la guerra y la recreación de una logia masónica. El domingo por la mañana es la alternativa al DA2.', hours: ['Mar–vie 11:00–18:00', 'Sáb 11:00–19:00', '*Dom y festivos 11:00–14:00', 'Lunes cerrado'], price: 'Gratis', days: ['Dom'], q: 'Centro Documental de la Memoria Histórica, Calle Gibraltar 2, Salamanca', web: WEB.cdmh, ico: 'monument' },
   { cat: 'Monumentos', h: 'Convento de San Esteban', p: 'Portada plateresca a cinco minutos de las catedrales.', hours: ['Invierno 10:00–13:15 y 16:00–17:15'], price: '4,75 € · reducida 3,75 €', days: ['Dom'], extra: true, q: 'Convento de San Esteban, Salamanca', web: 'http://www.conventosanesteban.es/', img: 'esteban' },
 
@@ -797,7 +796,7 @@ const CHECKLIST = [
   { g: 'Ropa', items: ['Abrigo, gorro y guantes (noches cerca de 0°)', 'Calzado cómodo para empedrado', 'Ropa para salir el sábado', 'Paraguas o chubasquero'] },
   { g: 'Coche', items: ['Revisar presión y niveles', 'Baliza V16 y chaleco', 'Cadenas o fundas para nieve (sierra)', 'Repartir quién conduce cada tramo'] },
   { g: 'Varios', items: ['Cargador y batería externa', 'Efectivo para el free tour (10–20 € por persona) y los pueblos', 'Ibuprofeno y suero para el domingo'] },
-  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Crear el grupo de Splitwise', 'Confirmar la hora de salida del alojamiento el martes'] }
+  { g: 'Pendiente antes de salir', items: ['Pasar los datos del alojamiento', 'Confirmar la hora de salida del alojamiento el martes'] }
 ];
 
 /* ------------------------------------------------------------------
@@ -1015,7 +1014,7 @@ const SUMMARY = [
   'Salida a las 15:00, parada en Tarancón y tapas al llegar',
   'Free tour, La Hoja 21, Scala Coeli, videomapping, cena en Jaleo y fiesta',
   'DA2 o museo de la Guerra Civil; Casa Lis o Ieronimus; Huerto y Puente Romano',
-  'La Alberca (comida), Mogarraz y Miranda del Castañar',
+  'La Alberca y comida en El Encuentro, Mogarraz y Miranda del Castañar',
   'Salida a las 10:00 y comida en Tarancón'
 ];
 $('#daySummary').innerHTML = DAYS.map((d, i) => `
@@ -1056,8 +1055,8 @@ $('#sectionGuide').addEventListener('click', e => {
 
 /* Comparativa de temperaturas: previsión consultada el 29 nov; se actualiza en directo si hay conexión */
 const WX_SNAPSHOT = {
-  Valencia:  { '2026-12-04': [14, 11], '2026-12-05': [17, 11], '2026-12-06': [16, 9], '2026-12-07': [14, 9], '2026-12-08': [15, 8] },
-  Salamanca: { '2026-12-04': [10, 2],  '2026-12-05': [9, 3],   '2026-12-06': [5, 1],  '2026-12-07': [8, 0], '2026-12-08': [10, -1] }
+  Valencia:  { '2026-12-04': [18, 9], '2026-12-05': [18, 8], '2026-12-06': [13, 11], '2026-12-07': [17, 8], '2026-12-08': [17, 6] },
+  Salamanca: { '2026-12-04': [6, 1],  '2026-12-05': [6, 0], '2026-12-06': [8, 2],   '2026-12-07': [9, 0], '2026-12-08': [7, 0] }
 };
 function renderCompare() {
   const live = WX.Valencia && WX.Salamanca; // en directo o la última guardada
@@ -1073,7 +1072,7 @@ function renderCompare() {
   }).join('');
   $('#wxCompare').innerHTML = `<tr><th>Día</th><th>Valencia</th><th>Salamanca</th><th>Máx.</th></tr>${rows}`;
   const when = wxTime ? new Date(wxTime).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
-  $('#wxNote').textContent = (!live ? 'Previsión de Open-Meteo consultada el 29 de noviembre.'
+  $('#wxNote').textContent = (!live ? 'Previsión de Open-Meteo consultada el 3 de diciembre.'
     : wxLive ? 'Previsión en directo de Open-Meteo.'
     : `Sin conexión: última previsión guardada en este móvil (${when}).`) +
     ' Máxima / mínima en °C; la última columna es la diferencia de máximas.';
@@ -1108,6 +1107,18 @@ if (!store.get('sal-checks-v3', false)) {
   checks = m;
   store.set('sal-checks', checks);
   store.set('sal-checks-v3', true);
+}
+// Al quitar «Crear el grupo de Splitwise» (nº 1 de «Pendiente»), la hora de salida (nº 2) pasa a ser la nº 1
+if (!store.get('sal-checks-v4', false)) {
+  const m = {};
+  Object.keys(checks).forEach(id => {
+    const [g, i] = id.slice(1).split('-').map(Number);
+    if (g !== 4 || i === 0) m[id] = checks[id];
+    else if (i === 2) m['b4-1'] = checks[id];
+  });
+  checks = m;
+  store.set('sal-checks', checks);
+  store.set('sal-checks-v4', true);
 }
 let custom = store.get('sal-custom', []);
 const GROUPS = CHECKLIST.map(g => g.g);
