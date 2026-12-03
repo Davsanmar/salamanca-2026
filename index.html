@@ -641,6 +641,7 @@ const WEB = {
   puente:      'https://www.turismocastillayleon.com/es/patrimonio-cultura/puentes/puente-romano-salamanca',
   mogarraz:    'http://mogarraz.es',
   alberca:     'http://www.laalberca.com',
+  encuentro:   'https://caferestauranteelencuentro.es/',
   miranda:     'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar'
 };
 
@@ -692,7 +693,7 @@ const DAYS = [
     events: [
       { t: '09:30', h: 'Salida hacia La Alberca', p: 'Hacemos 1 h 15 min – 1 h 30 min por carreteras de sierra. Los tres pueblos van en línea: La Alberca, Mogarraz y Miranda, y desde Miranda volvemos.', route: ['Salamanca', 'La Alberca'] },
       { t: '11:00', h: 'La Alberca', p: 'Paseamos por el pueblo antes de comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', map: 'Plaza Mayor, La Alberca', web: WEB.alberca },
-      { t: '13:00', h: 'Comida en el Restaurante El Encuentro', p: 'Tenemos mesa reservada a las 13:00 en La Alberca (Travesía Tablado, 8).', tag: 'res', map: 'Restaurante El Encuentro, Travesía Tablado 8, La Alberca' },
+      { t: '13:00', h: 'Comida en el Restaurante El Encuentro', p: 'Tenemos mesa reservada a las 13:00 en La Alberca (Travesía Tablado, 8).', tag: 'res', map: 'Restaurante El Encuentro, Travesía Tablado 8, La Alberca', web: WEB.encuentro },
       { t: '15:00', h: 'Mogarraz', p: 'Está a unos 10 minutos en coche. Paseamos una hora por el pueblo.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', map: 'Mogarraz, Salamanca', web: WEB.mogarraz },
       { t: '16:15', h: 'Miranda del Castañar', p: 'A unos 20 minutos de Mogarraz. Subimos al pueblo amurallado sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', map: 'Miranda del Castañar', web: WEB.miranda },
       { t: '17:15', h: 'Vuelta a Salamanca', p: 'Salimos con luz para los primeros tramos de sierra; el sol se pone hacia las 17:55.', route: ['Miranda del Castañar', 'Salamanca'] },
@@ -774,6 +775,7 @@ const PLACES = [
 
   { cat: 'Comer', h: 'La Hoja 21', p: 'Bodega restaurante en la calle San Pablo. Tenemos mesa el sábado a las 15:00.', days: ['Sáb'], q: 'La Hoja 21, Salamanca', web: 'https://lahoja21.com', img: 'sanpablo' },
   { cat: 'Comer', h: 'Tapería Jaleo', p: 'Tapería en la calle Azafranal, junto a la Plaza Mayor. Tenemos mesa para 10 el sábado a las 22:30.', days: ['Sáb'], q: 'Tapería Jaleo, Calle Azafranal 13, Salamanca', ico: 'food' },
+  { cat: 'Comer', h: 'Restaurante El Encuentro', p: 'Cocina tradicional serrana en La Alberca: alubias albercanas, ibérico y ternera morucha. Tenemos mesa el lunes a las 13:00.', hours: ['*Todos los días 10:00–22:30'], days: ['Lun'], q: 'Restaurante El Encuentro, Travesía Tablado 8, La Alberca', web: WEB.encuentro, ico: 'food' },
   { cat: 'Comer', h: 'Calle Van Dyck', p: 'Zona de tapeo con precios de barrio, para la primera noche.', days: ['Vie'], q: 'Calle Van Dyck, Salamanca', ico: 'food' },
   { cat: 'Comer', h: 'Platos para probar', p: 'Hornazo, farinato, chanfaina, patatas meneás, jamón de Guijuelo y ternera morucha.', days: ['Todos los días'], img: 'hornazo' },
 
@@ -784,7 +786,7 @@ const PLACES = [
   { cat: 'Salir', h: 'Calle Prior', p: 'Calle de bares junto a la Plaza Mayor, por si queremos cambiar de zona.', days: ['Sáb'], extra: true, q: 'Calle Prior, Salamanca', img: 'prior' },
 
   { cat: 'Pueblos', h: 'Mogarraz', p: 'Pueblo serrano con los retratos de sus vecinos en las fachadas.', see: SEE.mogarraz, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'Mogarraz, Salamanca', web: 'http://mogarraz.es', img: 'mogarraz' },
-  { cat: 'Pueblos', h: 'La Alberca', p: 'Conjunto histórico serrano. Aquí paramos a comer.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'La Alberca, Salamanca', web: 'http://www.laalberca.com', img: 'alberca' },
+  { cat: 'Pueblos', h: 'La Alberca', p: 'Conjunto histórico serrano. Aquí comemos, en El Encuentro.', see: SEE.alberca, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'La Alberca, Salamanca', web: 'http://www.laalberca.com', img: 'alberca' },
   { cat: 'Pueblos', h: 'Miranda del Castañar', p: 'Pueblo amurallado con castillo sobre el valle del Francia.', see: SEE.miranda, hours: ['Siempre abierto'], price: 'Gratis', days: ['Lun'], q: 'Miranda del Castañar', web: 'https://www.turismocastillayleon.com/es/patrimonio-cultura/miranda-castanar', img: 'miranda' },
   { cat: 'Pueblos', h: 'Valle de Las Batuecas', p: 'Plan B si nos sobra tiempo: mirador y paseo corto desde La Alberca.', hours: ['Valle siempre abierto','*Casa del Parque cerrada los lunes'], price: 'Gratis', days: ['Lun'], extra: true, q: 'Las Batuecas', web: 'https://www.turismocastillayleon.com/es/naturaleza/parque-natural-batuecas-sierra-francia', img: 'batuecas' },
   { cat: 'Pueblos', h: 'San Martín del Castañar', p: 'Castillo con el cementerio del pueblo dentro de sus muros.', hours: ['Castillo jue–dom 11:00–14:00 y 17:00–20:00', '*Lunes cerrado: solo lo vemos por fuera'], price: 'Gratis', days: ['Lun'], extra: true, q: 'San Martín del Castañar', web: 'https://xn--sanmartindelcastaar-c4b.es/castillo-de-la-biosfera/', img: 'sanmartin' }
