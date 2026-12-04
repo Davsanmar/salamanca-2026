@@ -733,7 +733,7 @@ const DAYS = [
       { t: '17:00', h: 'Ieronimus · torres de la catedral', p: 'Subimos a las torres y terrazas de la catedral. Si queremos ver el atardecer sobre la ciudad, tenemos que estar arriba antes de las 17:55.', hours: ['*1 mar–30 dic: todos los días 10:00–20:00 · último acceso 19:00'], price: '6 € · reducida 5 € · grupos 5 €', tag: 'opt', map: 'Ieronimus, Salamanca', web: 'https://www.ieronimus.es' },
       { t: '18:45', h: 'Huerto de Calixto y Melibea', p: 'Paseamos por el jardín sobre la muralla, iluminado por Navidad.', hours: ['*Iluminado 18:30–22:00 (26 nov–5 ene)'], price: 'Gratis', map: 'Huerto de Calixto y Melibea, Salamanca', web: WEB.huerto },
       { t: '19:30', h: 'Puente Romano', p: 'Bajamos al Tormes para ver las catedrales iluminadas desde el puente.', hours: ['Siempre abierto'], price: 'Gratis', map: 'Puente Romano, Salamanca', web: WEB.puente },
-      { t: '21:00', h: 'Tapas y noche corta', p: 'Mañana salimos en coche a las 09:30.' }
+      { t: '21:00', h: 'Cena en la Sidrería Chigre', p: 'Tenemos mesa reservada en la calle Aire, a un paso de la Plaza Mayor: cocina asturiana, con cachopos y sidra. Después, noche corta: mañana salimos en coche a las 09:30.', tag: 'res', map: 'Chigre, Calle Aire 1, Salamanca' }
     ]
   },
   {
@@ -824,6 +824,7 @@ const PLACES = [
 
   { cat: 'Comer', h: 'La Hoja 21', p: 'Bodega restaurante en la calle San Pablo. Tenemos mesa el sábado a las 15:00.', days: ['Sáb'], q: 'La Hoja 21, Salamanca', web: 'https://lahoja21.com', img: 'sanpablo' },
   { cat: 'Comer', h: 'Tapería Jaleo', p: 'Tapería en la calle Azafranal, junto a la Plaza Mayor. Tenemos mesa para 10 el sábado a las 22:30.', days: ['Sáb'], q: 'Tapería Jaleo, Calle Azafranal 13, Salamanca', ico: 'food' },
+  { cat: 'Comer', h: 'Sidrería Chigre', p: 'Sidrería asturiana en la calle Aire, junto a la Plaza Mayor: cachopos, fabada y sidra. Tenemos mesa el domingo a las 21:00.', days: ['Dom'], q: 'Chigre, Calle Aire 1, Salamanca', ico: 'food' },
   { cat: 'Comer', h: 'Restaurante El Encuentro', p: 'Cocina tradicional serrana en La Alberca: alubias albercanas, ibérico y ternera morucha. Tenemos mesa el lunes a las 13:00.', hours: ['*Todos los días 10:00–22:30'], days: ['Lun'], q: 'Restaurante El Encuentro, Travesía Tablado 8, La Alberca', web: WEB.encuentro, ico: 'food' },
   { cat: 'Comer', h: 'Calle Van Dyck', p: 'Zona de tapeo con precios de barrio, para la primera noche.', days: ['Vie'], q: 'Calle Van Dyck, Salamanca', ico: 'food' },
   { cat: 'Comer', h: 'Platos para probar', p: 'Hornazo, farinato, chanfaina, patatas meneás, jamón de Guijuelo y ternera morucha.', days: ['Todos los días'], img: 'hornazo' },
@@ -1072,7 +1073,7 @@ $('#placeDays').addEventListener('click', e => {
 const SUMMARY = [
   'Salida a las 15:00, parada en Tarancón y tapas al llegar',
   'Free tour, La Hoja 21, Scala Coeli, videomapping, cena en Jaleo y fiesta',
-  'DA2 o museo de la Guerra Civil; Casa Lis o Ieronimus; Huerto y Puente Romano',
+  'DA2 o museo de la Guerra Civil; Casa Lis o Ieronimus; Huerto, Puente Romano y cena en Chigre',
   'La Alberca y comida en El Encuentro, Mogarraz y Miranda del Castañar',
   'Salida a las 10:00 y comida en Tarancón'
 ];
